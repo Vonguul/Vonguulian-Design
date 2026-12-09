@@ -26,6 +26,9 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      {/* /join = the home page opened at the newsletter signup. The Alignment Zone app links here,
+          so app visits show up as their own page in Vercel Analytics (the app sends no referrer). */}
+      <Route path="/join" component={Home} />
       <Route path="/basic-cheatsheets" component={BasicCheatsheets} />
       <Route path="/about" component={AboutUs} />
       <Route path="/future" component={VonguulFuture} />

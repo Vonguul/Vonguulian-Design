@@ -21,7 +21,8 @@ export function useScrollMemory() {
     const savedPosition = getScrollPosition(location);
     // A link to a section (e.g. vonguul.com/#joining from The Alignment Zone app)
     // goes to that section instead of the top or the remembered position.
-    const hashId = decodeURIComponent(window.location.hash.slice(1));
+    const hashId =
+      decodeURIComponent(window.location.hash.slice(1)) || (location === '/join' ? 'joining' : '');
     const hashTimers: ReturnType<typeof setTimeout>[] = [];
 
     if (hashId) {
