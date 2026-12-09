@@ -19,8 +19,18 @@ export function useScrollMemory() {
     // Check if this page was previously visited in this session
     const wasVisited = hasPageBeenVisited(location);
     const savedPosition = getScrollPosition(location);
-    
-    if (wasVisited && savedPosition !== null) {
+    // A link to a section (e.g. vonguul.com/#joining from The Alignment Zone app)
+    // goes to that section instead of the top or the remembered position.
+    const hashId = decodeURIComponent(window.location.hash.slice(1));
+    const hashTimers: ReturnType<typeof setTimeout>[] = [];
+
+    if (hashId) {
+      // Jump instantly (the site's CSS smooth scrolling gets cancelled while the page
+      // is still loading), and once more after images settle in case the layout moved.
+      const jump = () =>
+        document.getElementById(hashId)?.scrollIntoView({ block: 'start', behavior: 'instant' as ScrollBehavior });
+      hashTimers.push(setTimeout(jump, 150), setTimeout(jump, 800));
+    } else if (wasVisited && savedPosition !== null) {
       // Returning to a previously visited page - restore scroll position
       // Small delay to ensure DOM is ready
       requestAnimationFrame(() => {
@@ -50,6 +60,7 @@ export function useScrollMemory() {
 
     return () => {
       clearTimeout(scrollTimeout);
+      hashTimers.forEach(clearTimeout);
       window.removeEventListener('scroll', debouncedScroll);
       // Save final position on unmount
       saveScrollPosition(location, window.scrollY);
