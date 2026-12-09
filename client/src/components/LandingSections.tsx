@@ -128,7 +128,8 @@ export function JoiningSection() {
           this same testing through a coming of age ceremony.
         </p>
         <p className="text-lg text-white font-semibold mb-10" data-testid="text-testing-status">
-          Testing is not open to the public yet. Subscribe below to hear when it opens.
+          Testing is not open to the public yet. Subscribe below to hear when it opens, and get our free
+          guide, The Starting Point You Should've Had, as soon as you confirm.
         </p>
         <div className="text-left bg-white text-black rounded-lg">
           <NewsletterSection />

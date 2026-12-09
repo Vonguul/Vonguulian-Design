@@ -49,6 +49,21 @@ export default function Welcome() {
           </div>
 
           <div className="space-y-6">
+            <div className="rounded-lg border-2 border-primary bg-primary/10 p-6 md:p-8 text-center" data-testid="block-free-guide">
+              <p className="uppercase tracking-[0.25em] text-xs font-semibold text-primary mb-3">Your free guide</p>
+              <h2 className="font-serif text-2xl md:text-3xl font-bold text-white mb-3">The Starting Point You Should've Had</h2>
+              <p className={`${body} mb-6`}>
+                A simple guide to three key areas of life: your purpose, money and relationships.
+              </p>
+              <Link
+                href="/starting-point"
+                className="inline-block rounded-full bg-primary px-8 py-3 font-semibold text-black hover:opacity-90"
+                data-testid="link-welcome-guide"
+              >
+                Read the guide
+              </Link>
+            </div>
+
             <div className={block}>
               <h2 className={heading}>Our one rule</h2>
               <p className={body}>
