@@ -6,6 +6,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Header from "@/components/Header";
 import Home from "@/pages/Home";
+import Welcome from "@/pages/Welcome";
 import BasicCheatsheets from "@/pages/BasicCheatsheets";
 import AboutUs from "@/pages/AboutUs";
 import VonguulFuture from "@/pages/VonguulFuture";
@@ -29,6 +30,8 @@ function Router() {
       {/* /join = the home page opened at the newsletter signup. The Alignment Zone app links here,
           so app visits show up as their own page in Vercel Analytics (the app sends no referrer). */}
       <Route path="/join" component={Home} />
+      {/* Buttondown sends new subscribers here after they confirm (stands in for a welcome email). */}
+      <Route path="/welcome" component={Welcome} />
       <Route path="/basic-cheatsheets" component={BasicCheatsheets} />
       <Route path="/about" component={AboutUs} />
       <Route path="/future" component={VonguulFuture} />

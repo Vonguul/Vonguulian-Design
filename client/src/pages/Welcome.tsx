@@ -1,0 +1,127 @@
+import { Link } from "wouter";
+import { usePageMeta } from "@/hooks/usePageMeta";
+import { useScrollMemory } from "@/hooks/useScrollMemory";
+import SocialFooter from "@/components/SocialFooter";
+import BottomNavigation from "@/components/BottomNavigation";
+import { Scale, Cpu, GraduationCap, Shield, HeartPulse } from "lucide-react";
+
+/**
+ * Where Buttondown sends new subscribers after they click "confirm".
+ * Stands in for a custom welcome email (Buttondown's custom transactional
+ * emails need a paid plan). Subscribers are not addressed as Vonguulians:
+ * only people who pass testing are.
+ */
+const pillars = [
+  { icon: Scale, title: "Administration" },
+  { icon: Cpu, title: "Technology" },
+  { icon: GraduationCap, title: "Education" },
+  { icon: Shield, title: "Private Security" },
+  { icon: HeartPulse, title: "Medicine" },
+];
+
+const block = "bg-white/5 border border-primary/30 rounded-lg p-6 md:p-8 text-left";
+const heading = "font-serif text-2xl md:text-3xl font-bold text-[#ffc534] mb-3";
+const body = "text-lg text-white/80 leading-relaxed";
+const link = "text-primary underline underline-offset-4 hover:opacity-80";
+
+export default function Welcome() {
+  useScrollMemory();
+  usePageMeta({
+    title: "Welcome to Vonguul",
+    description: "Your Vonguul newsletter subscription is confirmed. Here is what Vonguul is about and what to expect.",
+  });
+
+  return (
+    <div className="min-h-screen bg-black text-white">
+      <section className="py-20 px-4" data-testid="section-welcome">
+        <div className="max-w-3xl mx-auto">
+          <div className="text-center mb-12">
+            <p className="uppercase tracking-[0.25em] text-xs font-semibold text-primary mb-4" data-testid="text-welcome-status">
+              Subscription confirmed
+            </p>
+            <h1 className="font-serif text-4xl md:text-6xl font-bold text-white mb-6" data-testid="text-welcome-title">
+              Welcome to Vonguul
+            </h1>
+            <p className={body}>
+              You're now connected to Vonguul: a new community created to support ourselves efficiently, and a
+              culture designed to thrive in an ever-changing environment.
+            </p>
+          </div>
+
+          <div className="space-y-6">
+            <div className={block}>
+              <h2 className={heading}>Our one rule</h2>
+              <p className={body}>
+                Do not impose yourself onto others without their consent. We don't care about your religion, your
+                politics or your affiliations. We care about your mindset.
+              </p>
+            </div>
+
+            <div className={block}>
+              <h2 className={heading}>Five pillars</h2>
+              <p className={`${body} mb-5`}>
+                We believe a structured approach to these five is the key to an economical system designed for our
+                growth and development.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                {pillars.map(({ icon: Icon, title }) => (
+                  <span key={title} className="inline-flex items-center gap-2 rounded-full border border-primary/40 px-4 py-2 text-sm text-white">
+                    <Icon className="w-4 h-4 text-primary" />
+                    {title}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className={block}>
+              <h2 className={heading}>Everyone is tested</h2>
+              <p className={body}>
+                You can't join simply by wanting to. Everyone is tested, even the founders, and future generations will
+                be tested through a coming of age ceremony. Testing isn't open to the public yet, and the newsletter is
+                where you'll hear about it first.
+              </p>
+            </div>
+
+            <div className={block}>
+              <h2 className={heading}>What to expect</h2>
+              <p className={body}>
+                No set schedule and no spam. When something real happens (a launch, a new business, a lesson learned),
+                you'll get a transmission. Catch up on past ones in the{" "}
+                <a href="https://buttondown.com/Vonguul/archive/" target="_blank" rel="noopener noreferrer" className={link} data-testid="link-welcome-archive">
+                  newsletter archive
+                </a>
+                .
+              </p>
+            </div>
+
+            <div className={block}>
+              <h2 className={heading}>Explore</h2>
+              <ul className={`${body} space-y-2`}>
+                <li>
+                  <Link href="/" className={link} data-testid="link-welcome-home">vonguul.com</Link>: who we are and what we're building
+                </li>
+                <li>
+                  <Link href="/app" className={link} data-testid="link-welcome-app">The Alignment Zone</Link>: our app, on Google Play
+                </li>
+                <li>
+                  <Link href="/support" className={link} data-testid="link-welcome-support">Support Vonguul</Link>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="text-center mt-14">
+            <p className="font-serif text-2xl md:text-3xl text-white mb-4">
+              To be Vonguulian is to be utterly and completely free.
+            </p>
+            <p className={body}>
+              The name originally meant "From a negative place, that the people made great." Remember where we came from.
+            </p>
+          </div>
+        </div>
+      </section>
+      <SocialFooter />
+      <BottomNavigation />
+    </div>
+  );
+}
