@@ -4,7 +4,20 @@ export default async function handler(req: any, res: any) {
   }
 
   try {
-    const { email, tags } = req.body;
+    const { email, tags, company_website, elapsed_ms } = req.body ?? {};
+
+    // Bot trap: people leave the hidden company_website field empty and take
+    // more than 2 seconds to fill the form; requests posted straight to this
+    // endpoint carry no elapsed_ms at all. Bots get a normal-looking success
+    // (so they don't retry) but nothing is sent to Buttondown.
+    const looksLikeBot =
+      (typeof company_website === "string" && company_website.trim() !== "") ||
+      typeof elapsed_ms !== "number" ||
+      elapsed_ms < 2000;
+    if (looksLikeBot) {
+      console.warn("Signup dropped by bot trap");
+      return res.status(200).json({ message: "Successfully subscribed" });
+    }
 
     if (!email || !email.includes("@")) {
       return res.status(400).json({ message: "Invalid email address" });

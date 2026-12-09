@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
+import { useBotTrap } from "@/components/BotTrap";
 
 interface NotifyMeFormProps {
   tag: string;
@@ -14,10 +15,11 @@ interface NotifyMeFormProps {
 export default function NotifyMeForm({ tag, testId, buttonLabel = "Notify Me" }: NotifyMeFormProps) {
   const [email, setEmail] = useState("");
   const { toast } = useToast();
+  const { field: botTrapField, trapFields } = useBotTrap();
 
   const mutation = useMutation({
     mutationFn: async (emailValue: string) => {
-      return await apiRequest("POST", "/api/subscribe", { email: emailValue, tags: [tag] });
+      return await apiRequest("POST", "/api/subscribe", { email: emailValue, tags: [tag], ...trapFields() });
     },
     onSuccess: () => {
       toast({
@@ -53,6 +55,7 @@ export default function NotifyMeForm({ tag, testId, buttonLabel = "Notify Me" }:
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3" data-testid={`form-${testId}`}>
+      {botTrapField}
       <Input
         type="email"
         placeholder="Enter your email"

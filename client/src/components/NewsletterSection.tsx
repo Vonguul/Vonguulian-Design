@@ -4,14 +4,16 @@ import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
+import { useBotTrap } from "@/components/BotTrap";
 
 export default function NewsletterSection() {
   const [email, setEmail] = useState("");
   const { toast } = useToast();
+  const { field: botTrapField, trapFields } = useBotTrap();
 
   const mutation = useMutation({
     mutationFn: async (emailValue: string) => {
-      return await apiRequest("POST", "/api/subscribe", { email: emailValue });
+      return await apiRequest("POST", "/api/subscribe", { email: emailValue, ...trapFields() });
     },
     onSuccess: () => {
       toast({
@@ -54,6 +56,7 @@ export default function NewsletterSection() {
         Keeping you connected to everything Vonguul-related. Updates, News, Educational Updates, and even Special Offers can be found in the newsletter. It isn't released on a set schedule so you don't have to worry about being spammed. The only automation is the welcome letter, other than that, every email received will be meaningful and worth your valuable time.
       </p>
       <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3" data-testid="form-newsletter">
+        {botTrapField}
         <Input
           type="email"
           placeholder="Enter your email"
