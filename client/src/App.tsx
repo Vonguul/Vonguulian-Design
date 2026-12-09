@@ -7,6 +7,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Header from "@/components/Header";
 import Home from "@/pages/Home";
 import Welcome from "@/pages/Welcome";
+import StartingPoint from "@/pages/StartingPoint";
 import BasicCheatsheets from "@/pages/BasicCheatsheets";
 import AboutUs from "@/pages/AboutUs";
 import VonguulFuture from "@/pages/VonguulFuture";
@@ -32,6 +33,8 @@ function Router() {
       <Route path="/join" component={Home} />
       {/* Buttondown sends new subscribers here after they confirm (stands in for a welcome email). */}
       <Route path="/welcome" component={Welcome} />
+      {/* The free guide new subscribers get (linked from /welcome). */}
+      <Route path="/starting-point" component={StartingPoint} />
       <Route path="/basic-cheatsheets" component={BasicCheatsheets} />
       <Route path="/about" component={AboutUs} />
       <Route path="/future" component={VonguulFuture} />
