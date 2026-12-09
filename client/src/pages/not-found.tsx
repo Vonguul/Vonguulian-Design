@@ -1,3 +1,4 @@
+import { Link } from "wouter";
 import { Card, CardContent } from "@/components/ui/card";
 import { AlertCircle } from "lucide-react";
 
@@ -12,8 +13,11 @@ export default function NotFound() {
           </div>
 
           <p className="mt-4 text-sm text-gray-600">
-            Did you forget to add the page to the router?
+            This page doesn't exist or is no longer available.
           </p>
+          <Link href="/" className="mt-4 inline-block text-sm font-semibold text-primary underline underline-offset-4" data-testid="link-not-found-home">
+            Go to the home page
+          </Link>
         </CardContent>
       </Card>
     </div>

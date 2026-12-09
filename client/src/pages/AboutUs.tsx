@@ -88,12 +88,16 @@ export default function AboutUs() {
                 <p className="text-muted-foreground">Governance with clear accountability, performance metrics, and checks & balances to ensure member protection.</p>
               </div>
               <div className="bg-white dark:bg-card border border-black/10 dark:border-white/10 rounded-lg p-6">
-                <h3 className="font-serif text-2xl font-bold mb-3 text-primary">Health</h3>
+                <h3 className="font-serif text-2xl font-bold mb-3 text-primary">Medicine</h3>
                 <p className="text-muted-foreground">Dedicated to the wellness and well-being of all members and their families.</p>
               </div>
               <div className="bg-white dark:bg-card border border-black/10 dark:border-white/10 rounded-lg p-6">
                 <h3 className="font-serif text-2xl font-bold mb-3 text-primary">Technology</h3>
                 <p className="text-muted-foreground">Innovation and systems that support growth, connectivity, and sustainable progress for our community.</p>
+              </div>
+              <div className="bg-white dark:bg-card border border-black/10 dark:border-white/10 rounded-lg p-6 md:col-span-2">
+                <h3 className="font-serif text-2xl font-bold mb-3 text-primary">Private Security</h3>
+                <p className="text-muted-foreground">Protecting our members, their families, and everything we build together.</p>
               </div>
             </div>
           </section>
@@ -147,7 +151,7 @@ export default function AboutUs() {
                 <div className="space-y-6">
                   <div>
                     <h4 className="font-semibold text-primary mb-2">Leadership Council</h4>
-                    <p className="text-muted-foreground">A strategic decision-making body with representatives from all core divisions: Administration, Education, Health, Technology, and Security initiatives. This council ensures that all aspects of Vonguul operate in alignment with our core mission and values.</p>
+                    <p className="text-muted-foreground">A strategic decision-making body with representatives from all core divisions: Administration, Technology, Education, Private Security, and Medicine. This council ensures that all aspects of Vonguul operate in alignment with our core mission and values.</p>
                   </div>
                   <div>
                     <h4 className="font-semibold text-primary mb-2">Divisional Teams</h4>

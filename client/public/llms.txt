@@ -1,53 +1,47 @@
-# Vonguulian Design
+# Vonguul
 
-> A premium digital marketplace and consultation platform focused on Human Design services and the Vonguulian philosophy.
+> Vonguul is a new community created to support ourselves efficiently, and a culture designed to thrive in an ever-changing environment. Members follow one rule: do not impose yourself onto others without their consent.
 
 ## About
 
-Vonguulian Design is the official platform of the Vonguulian Organized Nation. We provide educational resources, digital products, and consultation services to help individuals understand themselves through Human Design and align with their authentic nature.
+We believe that a structured approach to how we handle Administration, Technology, Education, Private Security, and Medicine is the key to acquiring an economical system designed for our growth and development.
+
+We do not discriminate against anyone for anything other than mindset. Religion, politics and affiliations do not matter, as long as a person can follow the one rule with the betterment of society at the forefront.
+
+You cannot join Vonguul simply by expressing a desire to be a part. Everyone is tested, even the founding individuals, and future generations will be tested through a coming of age ceremony. Testing is not open to the public yet; the newsletter announces when it opens.
+
+The name Vonguulian originally meant "From a negative place, that the people made great." Its root, Vonguul, means "From a negative place."
+
+## What we are building
+
+- The Alignment Zone: our app, on Google Play (/app)
+- Crowned Druul: a media company, starting as a joint affiliation project with Crowned Influences, Gludinia; our games are made under Crowned Druul
+- The Marketing Company (name pending)
+- G&B Taxes: an existing business selected as the first candidate for expansion and development
+- Vonguul Picks (vonguul-picks.vercel.app) and Vonguul Clarity (vonguulian-clarity.vercel.app): product guides whose purchases support Vonguul
 
 ## Products
 
-### Human Design Cheatsheets
-Digital reference guides available on Gumroad:
+Human Design cheatsheets, sold on Gumroad (/basic-cheatsheets):
 - Foundational Human Design Cheatsheet
-- Manifestor Cheatsheet
-- Generator Cheatsheet
-- Manifesting Generator Cheatsheet
-- Projector Cheatsheet
-- Reflector Cheatsheet
+- Manifestor, Generator, Manifesting Generator, Projector and Reflector Cheatsheets
 - Complete Cheatsheets Bundle
-
-### Consultation Services
-- Blueprint Consultation ($225): 90-minute session for personalized Human Design analysis
-- Alignment Coaching ($997): Comprehensive coaching program for living in alignment with your design
-
-## Educational Content
-
-### Resources Section
-Articles about Human Design including:
-- Understanding the 5 Types
-- Strategy and Authority
-- Profile Lines
-- Relationships and Human Design
-
-### Vonguulian Education System
-Our approach to education focuses on fundamentals before applications, teaching both physical and metaphysical knowledge.
 
 ## Core Pages
 
-- / - Home page with overview of products and services
-- /basic-cheatsheets - Digital product catalog
-- /about - About Vonguulian, mission, and Code of Conduct
-- /resources - Educational blog articles
+- / - Home: the one rule, the five pillars, joining, culture, what we are building, and the meaning of the name
+- /about - Origin story, Code of Conduct, core pillars and administration
+- /future - Future vision and technology
+- /history - Historical foundations
+- /health - Health and wellness
 - /education - Vonguulian Education System
-- /future - Future vision and initiatives
-- /history - Historical context
-- /health - Health and wellness focus
+- /music - Music
+- /basic-cheatsheets - Human Design cheatsheets
+- /support - Ways to support Vonguul
 
 ## Contact
 
-For inquiries, use the contact form on the home page. Newsletter subscription available for updates.
+Use the contact form on the home page. Newsletter subscription available for updates.
 
 ## Philosophy
 
@@ -65,5 +59,5 @@ The Vonguulian Code of Conduct:
 
 ## External Links
 
-- Products: vonguulian.gumroad.com
+- Products: vonguul.gumroad.com
 - Social: YouTube, Instagram, Twitter/X, TikTok

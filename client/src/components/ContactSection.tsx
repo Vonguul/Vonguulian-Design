@@ -9,7 +9,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { insertContactMessageSchema } from "@shared/schema";
 import { z } from "zod";
 import { useToast } from "@/hooks/use-toast";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 
 const contactFormSchema = insertContactMessageSchema.extend({
   email: z.string().email("Please enter a valid email address"),
@@ -21,52 +21,15 @@ export default function ContactSection() {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const serviceTemplates: Record<string, { service: string; template: string }> = {
-    blueprint: {
-      service: "consultation-services",
-      template: "I'm interested in booking a Blueprint Consultation ($225). This session will provide insight into details of my chart, clarity on alignment of understanding, and answers to any questions I have about my details."
-    },
-    alignment: {
-      service: "consultation-services",
-      template: "I'm interested in booking Alignment Coaching ($997). This is a 5-session coaching program focusing on 3 aspects of life: Career, Purpose, and Relationships. I'm ready to work on my design alignment."
-    }
-  };
-
-  const getServiceFromUrl = () => {
-    const hash = window.location.hash;
-    const searchParams = new URLSearchParams(hash.split("?")[1]);
-    return searchParams.get("service");
-  };
-
-  const selectedService = getServiceFromUrl();
-  const template = selectedService && selectedService in serviceTemplates 
-    ? serviceTemplates[selectedService as keyof typeof serviceTemplates]
-    : null;
-  
   const form = useForm<ContactFormData>({
     resolver: zodResolver(contactFormSchema),
     defaultValues: {
       fullName: "",
       email: "",
-      serviceInterest: template?.service || "",
-      message: template?.template || "",
+      serviceInterest: "",
+      message: "",
     },
   });
-
-  useEffect(() => {
-    const handleHashChange = () => {
-      const service = getServiceFromUrl();
-      if (service && service in serviceTemplates) {
-        const tmpl = serviceTemplates[service as keyof typeof serviceTemplates];
-        form.setValue("serviceInterest", tmpl.service);
-        form.setValue("message", tmpl.template);
-      }
-    };
-
-    handleHashChange();
-    window.addEventListener("hashchange", handleHashChange);
-    return () => window.removeEventListener("hashchange", handleHashChange);
-  }, [form]);
 
   const onSubmit = async (data: ContactFormData) => {
     setIsSubmitting(true);
@@ -174,20 +137,20 @@ export default function ContactSection() {
                   name="serviceInterest"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="uppercase text-xs tracking-wider">Service Interest</FormLabel>
+                      <FormLabel className="uppercase text-xs tracking-wider">Topic</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
                           <SelectTrigger 
                             className="border-b-2 border-t-0 border-l-0 border-r-0 rounded-none focus:border-primary px-0"
                             data-testid="select-service-interest"
                           >
-                            <SelectValue placeholder="Select a service" />
+                            <SelectValue placeholder="Select a topic" />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          <SelectItem value="digital-products" data-testid="option-digital-products">Digital Products</SelectItem>
-                          <SelectItem value="consultation-services" data-testid="option-consultation">Consultation Services</SelectItem>
-                          <SelectItem value="both" data-testid="option-both">Both</SelectItem>
+                          <SelectItem value="general" data-testid="option-general">General Question</SelectItem>
+                          <SelectItem value="business-partnership" data-testid="option-business">Business or Partnership</SelectItem>
+                          <SelectItem value="digital-products" data-testid="option-digital-products">Cheatsheets</SelectItem>
                           <SelectItem value="other" data-testid="option-other">Other</SelectItem>
                         </SelectContent>
                       </Select>
@@ -204,7 +167,7 @@ export default function ContactSection() {
                       <FormLabel className="uppercase text-xs tracking-wider">Message</FormLabel>
                       <FormControl>
                         <Textarea 
-                          placeholder="If submitting an inquiry for a Custom Cheatsheet include your Date of Birth, Place of Birth, and Time of Birth... Otherwise tell us how we can help you" 
+                          placeholder="Tell us how we can help you"
                           {...field} 
                           rows={5}
                           className="border-2 focus-visible:border-primary resize-none"
