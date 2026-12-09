@@ -77,6 +77,10 @@ export default function StartingPoint() {
           <Link href="/join" className="text-primary underline underline-offset-4 hover:opacity-80" data-testid="link-guide-join">
             Subscribe at vonguul.com
           </Link>
+          <p className="text-white/80 mt-6 mb-3">Want to talk about it?</p>
+          <a href="https://discord.gg/QgKhgTJsZC" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4 hover:opacity-80" data-testid="link-guide-discord">
+            Join the Vonguul Discord
+          </a>
         </div>
       </article>
       <SocialFooter />

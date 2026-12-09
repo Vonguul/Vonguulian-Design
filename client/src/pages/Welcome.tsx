@@ -119,6 +119,9 @@ export default function Welcome() {
                   <Link href="/app" className={link} data-testid="link-welcome-app">The Alignment Zone</Link>: our app, on Google Play
                 </li>
                 <li>
+                  <a href="https://discord.gg/QgKhgTJsZC" target="_blank" rel="noopener noreferrer" className={link} data-testid="link-welcome-discord">The Vonguul Discord</a>: join the conversation
+                </li>
+                <li>
                   <Link href="/support" className={link} data-testid="link-welcome-support">Support Vonguul</Link>
                 </li>
               </ul>

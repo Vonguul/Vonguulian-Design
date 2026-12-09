@@ -1,5 +1,5 @@
 import { Youtube, Instagram, Twitter, Mail } from "lucide-react";
-import { SiTiktok } from "react-icons/si";
+import { SiTiktok, SiDiscord } from "react-icons/si";
 
 interface SocialLink {
   icon: typeof Youtube | typeof SiTiktok;
@@ -13,6 +13,7 @@ export default function SocialFooter() {
     { icon: Instagram, href: "https://www.instagram.com/offbahr/", label: "Instagram" },
     { icon: Twitter, href: "https://x.com/OffbahrV", label: "Twitter" },
     { icon: SiTiktok, href: "http://tiktok.com/@offbahrvonguul", label: "TikTok" },
+    { icon: SiDiscord, href: "https://discord.gg/QgKhgTJsZC", label: "Discord" },
     { icon: Mail, href: "mailto:offbahr@vonguul.com", label: "Email" },
   ];
 
