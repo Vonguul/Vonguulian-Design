@@ -9,10 +9,11 @@ export default function Header() {
 
   const navLinks = [
     { label: "Home", href: "/" },
-    { label: "Products", href: "/basic-cheatsheets" },
+    { label: "About", href: "/about" },
     { label: "Future", href: "/future" },
     { label: "History", href: "/history" },
     { label: "Health", href: "/health" },
+    { label: "Products", href: "/basic-cheatsheets" },
     { label: "Support Vonguul", href: "/support" },
   ];
 
@@ -35,7 +36,7 @@ export default function Header() {
               key={link.href}
               variant={isActive(link.href) ? "default" : "ghost"}
               size="sm"
-              className={`rounded-full hover-elevate transition-colors ${!isActive(link.href) ? "hover:bg-primary hover:text-primary-foreground" : ""}`}
+              className={`rounded-full hover-elevate transition-colors ${!isActive(link.href) ? "text-white hover:bg-primary hover:text-primary-foreground" : ""}`}
               asChild
               data-testid={`button-nav-${link.label.toLowerCase()}`}
             >
@@ -49,6 +50,7 @@ export default function Header() {
           <Button
             variant="ghost"
             size="icon"
+            className="text-white"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             data-testid="button-mobile-menu-toggle"
           >
@@ -66,7 +68,7 @@ export default function Header() {
                 <Button
                   variant={isActive(link.href) ? "default" : "ghost"}
                   size="sm"
-                  className="w-full justify-start rounded-md"
+                  className={`w-full justify-start rounded-md ${!isActive(link.href) ? "text-white" : ""}`}
                   asChild
                   onClick={() => setMobileMenuOpen(false)}
                   data-testid={`button-mobile-nav-${link.label.toLowerCase()}`}

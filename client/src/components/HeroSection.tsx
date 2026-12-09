@@ -20,7 +20,7 @@ export default function HeroSection() {
         <div className="relative inline-block mx-auto mb-6">
           <img 
             src={logo} 
-            alt="Vonguulian Design Logo" 
+            alt="Vonguul logo"
             className="w-64 md:w-80 mx-auto opacity-95"
             loading="lazy"
             data-testid="img-logo"
@@ -42,32 +42,32 @@ export default function HeroSection() {
           className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6"
           data-testid="text-hero-title"
         >
-          Vonguulian Design
+          Vonguul
         </h1>
-        <p 
+        <p
           className="text-lg md:text-xl text-white/90 mb-12 max-w-2xl mx-auto"
           data-testid="text-hero-tagline"
         >
-          Transform your life with our curated digital products and expert consultation services
+          A new community created to support ourselves efficiently, and a culture designed to thrive in an ever-changing environment.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center flex-wrap mt-[37px] mb-[37px]">
-          <Button 
-            onClick={() => scrollToSection('products')}
+          <Button
+            onClick={() => scrollToSection('one-rule')}
             variant="default"
             size="lg"
             className="rounded-full px-8"
-            data-testid="button-explore-products"
+            data-testid="button-what-we-stand-for"
           >
-            Explore Products
+            What We Stand For
           </Button>
-          <Button 
-            onClick={() => scrollToSection('consultation')}
+          <Button
+            onClick={() => scrollToSection('joining')}
             variant="outline"
             size="lg"
             className="rounded-full px-8 border-2 border-primary text-primary bg-black/30 backdrop-blur-sm hover:bg-primary hover:text-primary-foreground"
-            data-testid="button-book-consultation"
+            data-testid="button-how-to-join"
           >
-            Book Consultation
+            How to Join
           </Button>
           <a href="/support">
             <Button

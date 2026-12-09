@@ -3,6 +3,7 @@ import { useScrollMemory } from "@/hooks/useScrollMemory";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import BottomNavigation from "@/components/BottomNavigation";
+import VitalStatsSection from "@/components/VitalStatsSection";
 
 export default function BasicCheatsheets() {
   useScrollMemory();
@@ -70,6 +71,7 @@ export default function BasicCheatsheets() {
           </div>
         </div>
       </div>
+      <VitalStatsSection />
       <BottomNavigation />
     </div>
   );
