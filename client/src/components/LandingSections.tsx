@@ -231,8 +231,7 @@ export function BuildingSection() {
         <p className={eyebrow}>What We're Building</p>
         <h2 className={sectionHeading}>Businesses That Fund the Vision</h2>
         <p className={`${bodyText} max-w-3xl mx-auto mb-12`}>
-          The core plan is simple: we own profitable businesses and split the proceeds amongst our
-          organized nation. These are the businesses moving that plan forward.
+          These businesses fund Vonguul's growth.
         </p>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {ventures.map(({ icon: Icon, title, text, href, external, linkLabel }) => (
