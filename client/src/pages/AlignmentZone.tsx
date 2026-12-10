@@ -4,11 +4,28 @@ import { Button } from "@/components/ui/button";
 import { ExternalLink, Smartphone, Zap, Database, Users, Lock } from "lucide-react";
 import NewsletterSection from "@/components/NewsletterSection";
 
+// The site's own install link. The referrer tags installs from this page in Play Console's acquisition report.
+const PLAY_URL =
+  "https://play.google.com/store/apps/details?id=com.alignment.zone&referrer=utm_source%3Dvonguul.com%26utm_medium%3Dwebsite%26utm_campaign%3Dapp-page";
+
+const MEDIA = "/media/alignment-zone";
+
+// Screens from the owner's marketing set. Every chart shown belongs to a fictional sample person.
+const SCREENS = [
+  { file: "az-id-card.webp", title: "Your ID card", text: "Type, strategy, authority and profile at a glance." },
+  { file: "az-flux-feedback.webp", title: "Real-life choices", text: "Practice cards matched to your chart, with feedback on every answer." },
+  { file: "az-guided-audio.webp", title: "Guided audio", text: "Tap the headphones and a practice card is read aloud." },
+  { file: "az-stories.webp", title: "Stories", text: "Story chapters that remember the choices you made." },
+  { file: "az-technograph.webp", title: "The TechnoGraph", text: "Your chart as living artwork, with planetary and stats views." },
+  { file: "az-sound-choices.webp", title: "Sound your way", text: "Sound effects, ambience and guided audio, each on or off." },
+];
+
 export default function AlignmentZone() {
   useScrollMemory();
   usePageMeta({
-    title: "The Alignment Zone - Human Design App | Vonguulian Design",
-    description: "Download The Alignment Zone app - the ultimate interface for Human Design education. A cyber-mystic journey into self-discovery.",
+    title: "The Alignment Zone: Human Design App - Vonguul",
+    description:
+      "The Alignment Zone turns your Human Design chart into daily practice: real-life choice cards with feedback, guided audio, stories and a live transit scanner. Free on Google Play.",
   });
 
   return (
@@ -19,13 +36,13 @@ export default function AlignmentZone() {
             The Alignment Zone
           </h1>
           <p className="text-xl text-white/80 mb-8">A cyber-mystic journey into self-discovery</p>
-          <a 
-            href="https://play.google.com/store/apps/details?id=com.alignment.zone&pcampaignid=web_share" 
-            target="_blank" 
+          <a
+            href={PLAY_URL}
+            target="_blank"
             rel="noopener noreferrer"
           >
-            <Button 
-              size="lg" 
+            <Button
+              size="lg"
               className="rounded-full px-10 py-6 text-lg gap-2"
               data-testid="button-play-store"
             >
@@ -34,6 +51,51 @@ export default function AlignmentZone() {
               <ExternalLink className="w-4 h-4" />
             </Button>
           </a>
+          <p className="text-sm text-white/60 mt-4" data-testid="text-play-note">
+            Free to install. Contains ads and optional in-app purchases.
+          </p>
+        </div>
+      </div>
+
+      <div className="bg-black pb-16 px-4" data-testid="section-app-showcase">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="font-serif text-3xl font-bold text-white text-center mb-6">See it in action</h2>
+          <video
+            className="w-full rounded-xl border border-white/10 bg-black"
+            src={`${MEDIA}/alignment-zone-overview.mp4`}
+            poster={`${MEDIA}/alignment-zone-overview-poster.jpg`}
+            controls
+            playsInline
+            preload="none"
+            data-testid="video-app-overview"
+          >
+            Your browser can't play this video.
+          </video>
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6 mt-10">
+            {SCREENS.map((s) => (
+              <figure
+                key={s.file}
+                className="rounded-xl overflow-hidden border border-white/10 bg-white/5"
+                data-testid={`figure-screen-${s.file.replace(".webp", "")}`}
+              >
+                <img
+                  src={`${MEDIA}/${s.file}`}
+                  alt={`The Alignment Zone app screen: ${s.title}`}
+                  width={720}
+                  height={900}
+                  loading="lazy"
+                  className="w-full h-auto"
+                />
+                <figcaption className="p-3 md:p-4">
+                  <span className="block font-semibold text-white">{s.title}</span>
+                  <span className="block text-sm text-white/70">{s.text}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <p className="text-xs text-white/50 text-center mt-6">
+            Charts shown belong to a fictional sample person.
+          </p>
         </div>
       </div>
       <div className="py-24 px-4 bg-white dark:bg-black">
@@ -44,8 +106,16 @@ export default function AlignmentZone() {
               <span className="text-sm font-medium text-primary">Latest Release</span>
             </div>
             
-            <h2 className="font-serif text-3xl font-bold mb-2 text-primary">v4.0.0 - Zero Point Activation</h2>
-            <p className="text-muted-foreground mb-8">SYSTEM ONLINE.</p>
+            <h2 className="font-serif text-3xl font-bold mb-2 text-primary">Version 7: Signal Restored</h2>
+            <p className="text-muted-foreground mb-8">
+              <a
+                href="/transmissions/signal-restored-the-alignment-zone-version-7"
+                className="underline underline-offset-4 hover:text-primary"
+                data-testid="link-release-notes"
+              >
+                Read or listen to the release notes
+              </a>
+            </p>
             
             <div className="space-y-4 text-lg leading-relaxed text-muted-foreground mb-8">
               <p>
@@ -145,7 +215,7 @@ export default function AlignmentZone() {
                 <li><strong>Engine:</strong> Hybrid React/Capacitor Architecture</li>
                 <li><strong>Visuals:</strong> Orbitron/Space Mono typography with void-black OLED optimization</li>
                 <li><strong>Sync:</strong> Local storage persistence</li>
-                <li><strong>Status:</strong> Deployed. Pre-Registration Available Now.</li>
+                <li><strong>Status:</strong> Live on Google Play.</li>
               </ul>
             </div>
           </section>
