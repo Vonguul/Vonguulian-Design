@@ -4,11 +4,25 @@ import { usePageMeta } from "@/hooks/usePageMeta";
 import { useScrollMemory } from "@/hooks/useScrollMemory";
 import SocialFooter from "@/components/SocialFooter";
 import BottomNavigation from "@/components/BottomNavigation";
+import NewsletterSection from "@/components/NewsletterSection";
 
 /**
  * Transmissions: the public archive of the Vonguul newsletter (/transmissions and /transmissions/:slug).
  * Issues come from /api/transmissions, which applies the owner's publishing rules and sanitizes the HTML.
  */
+
+// Audio versions (made by audio_transmission.py in the newsletter folder): /audio/transmissions/index.json
+type AudioEntry = { file: string; seconds: number; voice: string };
+function useAudioIndex() {
+  const [index, setIndex] = useState<Record<string, AudioEntry>>({});
+  useEffect(() => {
+    fetch("/audio/transmissions/index.json")
+      .then((r) => (r.ok ? r.json() : {}))
+      .then((j: unknown) => setIndex(j && typeof j === "object" ? (j as Record<string, AudioEntry>) : {}))
+      .catch(() => setIndex({}));
+  }, []);
+  return index;
+}
 
 type Issue = { slug: string; subject: string; description: string; publish_date: string | null; body?: string };
 
@@ -22,11 +36,13 @@ function formatDate(value: string | null) {
 function SubscribeBox() {
   return (
     <div className="mt-16 pt-8 border-t border-white/10 text-center">
-      <p className="text-white/80 mb-3">New transmissions arrive by email first, including when membership testing opens.</p>
-      <Link href="/join" className="text-primary underline underline-offset-4 hover:opacity-80" data-testid="link-transmissions-join">
-        Subscribe at vonguul.com
-      </Link>
-      <p className="text-white/80 mt-6 mb-3">Want to talk about it?</p>
+      <NewsletterSection
+        variant="dark"
+        place="transmission"
+        title="Get the next transmission"
+        description="New transmissions arrive by email first, including when membership testing opens. Subscribe and get our free guide as soon as you confirm."
+      />
+      <p className="text-white/80 mt-8 mb-3">Want to talk about it?</p>
       <a href={DISCORD_WEBSITE} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4 hover:opacity-80" data-testid="link-transmissions-discord">
         Join the Vonguul Discord
       </a>
@@ -40,6 +56,7 @@ function TransmissionList() {
     description: "Every Vonguul newsletter in one place: updates on the movement, The Alignment Zone, and the businesses that fund Vonguul's growth.",
   });
   const [issues, setIssues] = useState<Issue[] | null>(null);
+  const audioIndex = useAudioIndex();
   const [error, setError] = useState(false);
 
   useEffect(() => {
@@ -71,6 +88,11 @@ function TransmissionList() {
                 <p className="text-sm text-white/50 mb-2">{formatDate(issue.publish_date)}</p>
                 <h2 className="font-serif text-2xl font-bold text-white mb-2">{issue.subject}</h2>
                 {issue.description && <p className="text-white/70">{issue.description}</p>}
+                {audioIndex[issue.slug] && (
+                  <p className="text-sm text-primary mt-2" data-testid={`audio-badge-${issue.slug}`}>
+                    Audio version, about {Math.max(1, Math.round(audioIndex[issue.slug].seconds / 60))} min
+                  </p>
+                )}
               </Link>
             </li>
           ))}
@@ -84,6 +106,7 @@ function TransmissionList() {
 function TransmissionDetail({ slug }: { slug: string }) {
   const [issue, setIssue] = useState<Issue | null>(null);
   const [error, setError] = useState<"missing" | "failed" | null>(null);
+  const audio = useAudioIndex()[slug];
   usePageMeta({
     title: issue ? `${issue.subject} - Vonguul Transmissions` : "Transmissions - Vonguul",
     description: issue?.description || "A transmission from the Vonguul newsletter.",
@@ -114,6 +137,14 @@ function TransmissionDetail({ slug }: { slug: string }) {
         <>
           <p className="text-sm text-white/50 mt-8 mb-3">{formatDate(issue.publish_date)}</p>
           <h1 className="font-serif text-4xl md:text-5xl font-bold text-white mb-10" data-testid="text-transmission-title">{issue.subject}</h1>
+          {audio && (
+            <div className="rounded-lg border border-white/10 bg-white/5 p-4 mb-10" data-testid="transmission-audio">
+              <p className="text-sm text-white/70 mb-3">
+                Listen to this transmission (about {Math.max(1, Math.round(audio.seconds / 60))} min). Read by an AI voice from ElevenLabs.
+              </p>
+              <audio controls preload="none" src={audio.file} className="w-full" />
+            </div>
+          )}
           {/* Server-sanitized HTML from /api/transmissions (the owner's own newsletter) */}
           <div
             className="prose prose-invert prose-sm md:prose-base max-w-none

@@ -2,6 +2,7 @@ import { usePageMeta } from "@/hooks/usePageMeta";
 import { Button } from "@/components/ui/button";
 import { Heart, ArrowRight, Compass, ExternalLink, ShoppingCart, UserPlus, Mail, Star, MessageCircle, AudioLines } from "lucide-react";
 import { Link } from "wouter";
+import NewsletterSection from "@/components/NewsletterSection";
 
 // Tracked Discord invites (see C:\Users\laker\Documents\Vonguul Discord\invites.json)
 const DISCORD_WEBSITE = "https://discord.gg/z5AJnTgkEt";
@@ -230,6 +231,14 @@ export default function Support() {
               </a>
             </div>
           </section>
+
+          <div className="max-w-3xl mx-auto mb-10">
+            <NewsletterSection
+              place="support"
+              title="The easiest way to help: subscribe"
+              description="Updates on the movement, and the first word when membership testing opens. You also get our free guide as soon as you confirm."
+            />
+          </div>
 
           <div className="max-w-3xl mx-auto bg-black text-white rounded-lg p-6 md:p-8 text-center">
             <p className="text-sm text-white/60 leading-relaxed">

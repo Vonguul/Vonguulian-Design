@@ -6,6 +6,7 @@ import { usePageMeta } from "@/hooks/usePageMeta";
 import { useScrollMemory } from "@/hooks/useScrollMemory";
 import SocialFooter from "@/components/SocialFooter";
 import BottomNavigation from "@/components/BottomNavigation";
+import NewsletterSection from "@/components/NewsletterSection";
 
 /**
  * Guides: longer how-to articles at /guides/:slug. Each guide's text is /public/guides/<slug>.md; its title and
@@ -96,11 +97,13 @@ export default function Guide() {
           </>
         )}
         <div className="mt-16 pt-8 border-t border-white/10 text-center">
-          <p className="text-white/80 mb-3">More from Vonguul arrives by email first.</p>
-          <Link href="/join" className="text-primary underline underline-offset-4 hover:opacity-80" data-testid="link-guide-join">
-            Subscribe at vonguul.com
-          </Link>
-          <p className="text-white/80 mt-6 mb-3">Other free ways to support what we're building:</p>
+          <NewsletterSection
+            variant="dark"
+            place="guide"
+            title="Get Vonguul's next guide"
+            description="Guides and updates on what we're building arrive by email first. Subscribe and get our free guide, The Starting Point You Should've Had, as soon as you confirm."
+          />
+          <p className="text-white/80 mt-8 mb-3">Other free ways to support what we're building:</p>
           <Link href="/support" className="text-primary underline underline-offset-4 hover:opacity-80" data-testid="link-guide-support">
             Support Vonguul
           </Link>
