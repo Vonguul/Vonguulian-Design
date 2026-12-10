@@ -14,6 +14,7 @@ export default function Header() {
     { label: "History", href: "/history" },
     { label: "Health", href: "/health" },
     { label: "Products", href: "/basic-cheatsheets" },
+    { label: "Transmissions", href: "/transmissions" },
     { label: "Support Vonguul", href: "/support" },
   ];
 
