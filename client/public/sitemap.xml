@@ -55,4 +55,9 @@
     <priority>0.7</priority>
     <changefreq>yearly</changefreq>
   </url>
+  <url>
+    <loc>https://vonguul.com/guides/ai-video-small-team</loc>
+    <priority>0.7</priority>
+    <changefreq>yearly</changefreq>
+  </url>
 </urlset>
