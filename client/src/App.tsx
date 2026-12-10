@@ -23,6 +23,7 @@ import AlignmentZone from "@/pages/AlignmentZone";
 import Zone from "@/pages/Zone";
 import Support from "@/pages/Support";
 import Transmissions from "@/pages/Transmissions";
+import Guide from "@/pages/Guide";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -52,6 +53,7 @@ function Router() {
       <Route path="/support" component={Support} />
       <Route path="/transmissions" component={Transmissions} />
       <Route path="/transmissions/:slug" component={Transmissions} />
+      <Route path="/guides/:slug" component={Guide} />
       <Route component={NotFound} />
     </Switch>
   );

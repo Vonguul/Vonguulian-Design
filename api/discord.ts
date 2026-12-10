@@ -159,10 +159,11 @@ export const ANSWERS: Record<string, Answer> = {
       `**Bring someone** who can follow the one rule: ${INVITE}`,
       `**Get the newsletter:** ${SITE}/join`,
       `**Rate The Alignment Zone** honestly on Google Play: ${PLAY}`,
+      "**Making your own voice or audio?** We build ours with ElevenLabs: https://try.elevenlabs.io/9ih3bc325ni2 (Vonguul earns a commission if you subscribe).",
       "",
       `More at ${SITE}/support`,
       "",
-      "As an Amazon Associate, Vonguul earns from qualifying purchases, including through Picks, Clarity and `/amazon` links.",
+      "As an Amazon Associate, Vonguul earns from qualifying purchases, including through Picks, Clarity and `/amazon` links. Vonguul also earns a commission on ElevenLabs subscriptions through our link.",
     ].join("\n"),
   },
 };

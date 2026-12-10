@@ -1,12 +1,14 @@
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { Button } from "@/components/ui/button";
-import { Heart, ArrowRight, Compass, ExternalLink, ShoppingCart, UserPlus, Mail, Star, MessageCircle } from "lucide-react";
+import { Heart, ArrowRight, Compass, ExternalLink, ShoppingCart, UserPlus, Mail, Star, MessageCircle, AudioLines } from "lucide-react";
 import { Link } from "wouter";
 
 // Tracked Discord invites (see C:\Users\laker\Documents\Vonguul Discord\invites.json)
 const DISCORD_WEBSITE = "https://discord.gg/z5AJnTgkEt";
 const DISCORD_MEMBERS = "https://discord.gg/gySXrzQF3M";
 const PLAY = "https://play.google.com/store/apps/details?id=com.alignment.zone";
+// ElevenLabs affiliate link (PartnerStack). Always shown with the commission disclosure, rel="sponsored".
+const ELEVENLABS = "https://try.elevenlabs.io/9ih3bc325ni2";
 
 const ways = [
   {
@@ -138,6 +140,31 @@ export default function Support() {
             </p>
           </div>
 
+          <section className="max-w-3xl mx-auto mb-16" aria-labelledby="tools-title" data-testid="section-tools">
+            <h2 id="tools-title" className="font-serif text-3xl font-bold text-[#d9a520] text-center mb-6">
+              Tools we build with
+            </h2>
+            <div className="border border-black/10 dark:border-white/10 rounded-lg p-6 md:p-8 flex flex-col md:flex-row gap-6 items-start" data-testid="tool-elevenlabs">
+              <AudioLines className="w-10 h-10 text-[#d9a520] flex-shrink-0" />
+              <div>
+                <h3 className="font-serif text-xl font-bold mb-2">ElevenLabs</h3>
+                <p className="text-muted-foreground leading-relaxed mb-4">
+                  The voiceovers on our videos, the captions on our founder videos, and The Alignment Zone's sound
+                  effects, soundscapes and guided-audio voice are all made with ElevenLabs. If you want to make your
+                  own, sign up through our link: Vonguul earns a commission, at no extra cost to you.
+                </p>
+                <div className="flex flex-wrap gap-4">
+                  <a href={ELEVENLABS} target="_blank" rel="sponsored noopener noreferrer" className="text-[#d9a520] font-semibold underline underline-offset-4" data-testid="link-tool-elevenlabs">
+                    Try ElevenLabs
+                  </a>
+                  <Link href="/guides/ai-video-small-team" className="text-[#d9a520] font-semibold underline underline-offset-4" data-testid="link-tool-guide">
+                    See how we use it
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </section>
+
           <section className="mb-12" aria-labelledby="recommendations-title">
             <div className="text-center mb-6">
               <h2 id="recommendations-title" className="font-serif text-3xl font-bold text-[#d9a520] mb-3">
@@ -206,7 +233,7 @@ export default function Support() {
 
           <div className="max-w-3xl mx-auto bg-black text-white rounded-lg p-6 md:p-8 text-center">
             <p className="text-sm text-white/60 leading-relaxed">
-              Affiliate disclosure: Vonguul may earn a small commission from qualifying purchases made through some of our recommendation links. This does not change the price you pay, and we only want you to choose what is right for you. As an Amazon Associate, Vonguul earns from qualifying purchases.
+              Affiliate disclosure: Vonguul may earn a small commission from qualifying purchases made through some of our recommendation links. This does not change the price you pay, and we only want you to choose what is right for you. As an Amazon Associate, Vonguul earns from qualifying purchases. Vonguul also earns a commission when someone subscribes to ElevenLabs through our link.
             </p>
           </div>
 
