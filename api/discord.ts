@@ -45,6 +45,9 @@ export const ANSWERS: Record<string, Answer> = {
       "`/app` The Alignment Zone app",
       "`/library` Open or close the Alignment Zone Library",
       "`/invite` A link to invite someone",
+      "`/amazon` Turn an Amazon link into one that supports Vonguul",
+      "",
+      "You can also right-click (or long-press) any message with an Amazon link, then choose **Apps → Get Vonguul Amazon link**.",
     ].join("\n"),
   },
   about: {
@@ -181,8 +184,92 @@ function canPostHere(interaction: any): boolean {
   return (perms & (inThread ? SEND_MESSAGES_IN_THREADS : SEND_MESSAGES)) !== BigInt(0);
 }
 
+// ---- Amazon links that support Vonguul ------------------------------------------------------------
+// Members paste an amazon.com product link (or use the message menu on a message that has one) and get
+// back a clean product link with Vonguul's Associates tag. Product pages only, rebuilt from the product
+// code, so any other tracking or affiliate tag in the pasted link is dropped. Every reply carries
+// Amazon's required disclosure. Nothing here contacts Amazon.
+export const AMAZON_TAG = "vonguul-20";
+export const MESSAGE_COMMAND = "Get Vonguul Amazon link";
+const DISCLOSURE = "As an Amazon Associate, Vonguul earns from qualifying purchases. It costs you nothing extra.";
+const AMAZON_HOST = /^(?:www\.|smile\.|m\.)?amazon\.com$/i;
+const SHORT_HOST = /^(?:a\.co|amzn\.to|amzn\.com|amzn\.eu)$/i;
+const OTHER_AMAZON = /^(?:www\.)?amazon\.(?:co\.[a-z]{2}|com\.[a-z]{2}|[a-z]{2,3})$/i;
+const PRODUCT_PATH = /\/(?:dp|gp\/product|gp\/aw\/d|exec\/obidos\/asin|o\/asin|d)\/([a-z0-9]{10})(?=[/?#]|$)/i;
+
+export type AmazonResult =
+  | { ok: true; url: string }
+  | { ok: false; reason: "invalid" | "short" | "other-country" | "not-amazon" | "not-product" };
+
+export function toVonguulAmazonLink(raw: string): AmazonResult {
+  let u: URL;
+  try {
+    u = new URL(raw.trim());
+  } catch {
+    return { ok: false, reason: "invalid" };
+  }
+  if (u.protocol !== "https:" && u.protocol !== "http:") return { ok: false, reason: "invalid" };
+  const host = u.hostname;
+  if (SHORT_HOST.test(host)) return { ok: false, reason: "short" };
+  if (!AMAZON_HOST.test(host)) return { ok: false, reason: OTHER_AMAZON.test(host) ? "other-country" : "not-amazon" };
+  const m = u.pathname.match(PRODUCT_PATH);
+  if (!m) return { ok: false, reason: "not-product" };
+  return { ok: true, url: `https://www.amazon.com/dp/${m[1].toUpperCase()}?tag=${AMAZON_TAG}` };
+}
+
+const AMAZON_PROBLEM: Record<string, string> = {
+  invalid: "Paste a full amazon.com product link, starting with https://",
+  short: "Short links (a.co, amzn.to) can't be converted. Open the link, copy the full amazon.com address from your browser, and try again.",
+  "other-country": "Only amazon.com (US) links can be converted.",
+  "not-amazon": "That isn't an Amazon link. Paste an amazon.com product link.",
+  "not-product": "That isn't a product page. Open the product itself, copy its link, and try again.",
+};
+
+export function findLinks(text: string): string[] {
+  return (text.match(/https?:\/\/[^\s<>]+/gi) ?? []).map((l) => l.replace(/[)\].,!?'"]+$/, ""));
+}
+
+function amazonReply(links: string[]) {
+  const results = links.map(toVonguulAmazonLink);
+  const good = Array.from(new Set(results.filter((r) => r.ok).map((r) => (r as { url: string }).url))).slice(0, 5);
+  if (good.length === 0) {
+    const firstProblem = results.find((r) => !r.ok) as { reason: string } | undefined;
+    return AMAZON_PROBLEM[firstProblem?.reason ?? "not-amazon"];
+  }
+  const lead = good.length === 1 ? "Here's your Vonguul link:" : "Here are your Vonguul links:";
+  return [lead, ...good, "", DISCLOSURE].join("\n");
+}
+
+function amazonCommand(interaction: any) {
+  const options: any[] = Array.isArray(interaction?.data?.options) ? interaction.data.options : [];
+  const link = String(options.find((o) => o?.name === "link")?.value ?? "");
+  const wantsShare = options.some((o) => o?.name === "share" && o?.value === true);
+  const content = amazonReply(link ? [link] : []);
+  const converted = content.startsWith("Here");
+  const share = wantsShare && converted && canPostHere(interaction);
+  return {
+    type: 4,
+    data: {
+      content: (wantsShare && converted && !share ? "You can't post in this channel, so only you can see this.\n\n" : "") + content,
+      allowed_mentions: { parse: [] },
+      flags: share ? 0 : EPHEMERAL,
+    },
+  };
+}
+
+function amazonMessageCommand(interaction: any) {
+  const targetId = interaction?.data?.target_id;
+  const message = interaction?.data?.resolved?.messages?.[targetId];
+  const text = [message?.content ?? "", ...((message?.embeds ?? []) as any[]).map((e) => e?.url ?? "")].join(" ");
+  const links = findLinks(text);
+  const content = links.length ? amazonReply(links) : "That message has no Amazon link in it.";
+  return { type: 4, data: { content, allowed_mentions: { parse: [] }, flags: EPHEMERAL } };
+}
+
 export function answerCommand(interaction: any) {
   const name: string = interaction?.data?.name ?? "";
+  if (interaction?.data?.type === 3 && name === MESSAGE_COMMAND) return amazonMessageCommand(interaction);
+  if (name === "amazon") return amazonCommand(interaction);
   const answer = ANSWERS[name];
   if (!answer) {
     return {
