@@ -40,4 +40,19 @@
     <priority>0.6</priority>
     <changefreq>monthly</changefreq>
   </url>
+  <url>
+    <loc>https://vonguul.com/transmissions</loc>
+    <priority>0.8</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://vonguul.com/support</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://vonguul.com/starting-point</loc>
+    <priority>0.7</priority>
+    <changefreq>yearly</changefreq>
+  </url>
 </urlset>

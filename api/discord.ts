@@ -16,7 +16,8 @@ const DEFAULT_PUBLIC_KEY = "38927e74ac889a4055f74b0947a99103192d730d6baccbf13715
 const SPKI_ED25519_PREFIX = "302a300506032b6570032100";
 
 const SITE = "https://vonguul.com";
-const INVITE = "https://discord.gg/QgKhgTJsZC";
+// Tracked invite for members inviting friends (invites.json in the Vonguul Discord folder: "members")
+const INVITE = "https://discord.gg/gySXrzQF3M";
 const PLAY = "https://play.google.com/store/apps/details?id=com.alignment.zone";
 const PILLARS_FORUM = "<#1580166366252769369>";
 const AZ_CHANNEL = "<#1580166384288006215>";
@@ -45,6 +46,7 @@ export const ANSWERS: Record<string, Answer> = {
       "`/app` The Alignment Zone app",
       "`/library` Open or close the Alignment Zone Library",
       "`/invite` A link to invite someone",
+      "`/support` Free ways to support Vonguul",
       "`/amazon` Turn an Amazon link into one that supports Vonguul",
       "",
       "You can also right-click (or long-press) any message with an Amazon link, then choose **Apps → Get Vonguul Amazon link**.",
@@ -145,6 +147,23 @@ export const ANSWERS: Record<string, Answer> = {
     title: "Invite someone to Vonguul",
     url: INVITE,
     description: ["Share this link with anyone who can follow the one rule:", INVITE].join("\n"),
+  },
+  support: {
+    title: "Support Vonguul, for free",
+    url: `${SITE}/support`,
+    description: [
+      "None of these cost you anything:",
+      "",
+      "**Shopping on Amazon anyway?** Type `/amazon` with any amazon.com product link to get a link that supports Vonguul.",
+      "**Browse our guides:** Vonguul Picks (https://vonguul-picks.vercel.app) for home organization, and Vonguul Clarity (https://vonguulian-clarity.vercel.app) for self-understanding.",
+      `**Bring someone** who can follow the one rule: ${INVITE}`,
+      `**Get the newsletter:** ${SITE}/join`,
+      `**Rate The Alignment Zone** honestly on Google Play: ${PLAY}`,
+      "",
+      `More at ${SITE}/support`,
+      "",
+      "As an Amazon Associate, Vonguul earns from qualifying purchases, including through Picks, Clarity and `/amazon` links.",
+    ].join("\n"),
   },
 };
 
