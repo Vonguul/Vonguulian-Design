@@ -55,7 +55,8 @@ ts = show("client/src/lib/gateData.ts")
 gate_block = ts[ts.index("export const GATE_DATA"):ts.index("export const GATE_NAMES")]
 gates = {}
 for m in re.finditer(r'\n  (\d+): \{\s*name: "([^"]+)",\s*keyword: "[^"]*",\s*summary: "((?:[^"\\]|\\.)*)"', gate_block):
-    gates[int(m.group(1))] = {"name": m.group(2), "summary": unq(m.group(3))}
+    # The app appends "Center: X. Programming partner: ..." to each summary; the page shows those as facts instead.
+    gates[int(m.group(1))] = {"name": m.group(2), "summary": re.sub(r"\s*Center:\s.*$", "", unq(m.group(3)))}
 assert len(gates) == 64, len(gates)
 
 chan_block = ts[ts.index("export const CHANNEL_DATA"):]
