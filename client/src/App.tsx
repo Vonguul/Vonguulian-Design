@@ -20,6 +20,7 @@ import ArticleDetail from "@/pages/ArticleDetail";
 import Education from "@/pages/Education";
 import Privacy from "@/pages/privacy";
 import AlignmentZone from "@/pages/AlignmentZone";
+import IPhone from "@/pages/IPhone";
 import Zone from "@/pages/Zone";
 import Support from "@/pages/Support";
 import Transmissions from "@/pages/Transmissions";
@@ -49,6 +50,7 @@ function Router() {
       <Route path="/education" component={Education} />
       <Route path="/privacy" component={Privacy} />
       <Route path="/app" component={AlignmentZone} />
+      <Route path="/iphone" component={IPhone} />
       <Route path="/zone" component={Zone} />
       <Route path="/support" component={Support} />
       <Route path="/transmissions" component={Transmissions} />

@@ -1,3 +1,4 @@
+import { Link } from "wouter";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useScrollMemory } from "@/hooks/useScrollMemory";
 import { Button } from "@/components/ui/button";
@@ -25,7 +26,7 @@ export default function AlignmentZone() {
   usePageMeta({
     title: "The Alignment Zone: Human Design App - Vonguul",
     description:
-      "The Alignment Zone turns your Human Design chart into daily practice: real-life choice cards with feedback, guided audio, stories and a live transit scanner. Free on Google Play.",
+      "The Alignment Zone turns your Human Design chart into daily practice: real-life choice cards with feedback, guided audio, stories and a live transit scanner. Free on Google Play, with early access on iPhone and iPad.",
   });
 
   return (
@@ -53,6 +54,12 @@ export default function AlignmentZone() {
           </a>
           <p className="text-sm text-white/60 mt-4" data-testid="text-play-note">
             Free to install. Contains ads and optional in-app purchases.
+          </p>
+          <p className="text-white/80 mt-6" data-testid="text-iphone-early-access">
+            On iPhone or iPad?{" "}
+            <Link href="/iphone" className="underline text-primary hover:text-white" data-testid="link-iphone-early-access">
+              Get early access through TestFlight
+            </Link>
           </p>
         </div>
       </div>
@@ -215,7 +222,7 @@ export default function AlignmentZone() {
                 <li><strong>Engine:</strong> Hybrid React/Capacitor Architecture</li>
                 <li><strong>Visuals:</strong> Orbitron/Space Mono typography with void-black OLED optimization</li>
                 <li><strong>Sync:</strong> Local storage persistence</li>
-                <li><strong>Status:</strong> Live on Google Play.</li>
+                <li><strong>Status:</strong> Live on Google Play. Early access on iPhone and iPad through TestFlight.</li>
               </ul>
             </div>
           </section>
