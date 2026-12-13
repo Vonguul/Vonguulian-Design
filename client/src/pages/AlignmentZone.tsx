@@ -61,6 +61,12 @@ export default function AlignmentZone() {
               Get early access through TestFlight
             </Link>
           </p>
+          <p className="text-white/70 mt-3 text-sm" data-testid="text-gates-link">
+            New to the gates?{" "}
+            <Link href="/gates" className="underline hover:text-white" data-testid="link-gates">
+              Read all 64 Human Design gates in plain words
+            </Link>
+          </p>
         </div>
       </div>
 
