@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { useScrollMemory } from "@/hooks/useScrollMemory";
 import { Button } from "@/components/ui/button";
 import { ExternalLink, Smartphone } from "lucide-react";
 
@@ -12,6 +13,7 @@ const PLAY_URL =
   "https://play.google.com/store/apps/details?id=com.alignment.zone&referrer=utm_source%3Dvonguul.com%26utm_medium%3Dwebsite%26utm_campaign%3Diphone-page";
 
 export default function IPhone() {
+  useScrollMemory();
   usePageMeta({
     title: "The Alignment Zone on iPhone and iPad: Early Access - Vonguul",
     description:
