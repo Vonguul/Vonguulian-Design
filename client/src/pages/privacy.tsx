@@ -54,7 +54,7 @@ export default function Privacy() {
                 <h3 className={h3}>2. Who can see what</h3>
                 <ul className="list-disc list-inside space-y-1">
                   <li>Other signed-in people can see your profile and what you post in community rooms and comments, unless one of you has blocked the other.</li>
-                  <li>You appear in the members directory only if you leave that setting on.</li>
+                  <li>You appear in the members directory only if you turn that setting on.</li>
                   <li>Private messages are visible only to the people in the conversation. Moderators can't read them. If someone reports a private message, moderators see a copy of that one message.</li>
                   <li>Moderators can see reports, the moderation log and staff notes, and can remove posts that break the community rules.</li>
                 </ul>
