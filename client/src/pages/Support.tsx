@@ -1,8 +1,9 @@
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { Button } from "@/components/ui/button";
-import { Heart, ArrowRight, Compass, ExternalLink, ShoppingCart, UserPlus, Mail, Star, MessageCircle, AudioLines } from "lucide-react";
+import { Heart, ArrowRight, Compass, ExternalLink, UserPlus, Mail, Star, MessageCircle, AudioLines } from "lucide-react";
 import { Link } from "wouter";
 import NewsletterSection from "@/components/NewsletterSection";
+import AmazonTools from "@/components/AmazonTools";
 
 // Tracked Discord invites (see C:\Users\laker\Documents\Vonguul Discord\invites.json)
 const DISCORD_WEBSITE = "https://discord.gg/z5AJnTgkEt";
@@ -12,14 +13,6 @@ const PLAY = "https://play.google.com/store/apps/details?id=com.alignment.zone";
 const ELEVENLABS = "https://try.elevenlabs.io/9ih3bc325ni2";
 
 const ways = [
-  {
-    icon: ShoppingCart,
-    title: "Shopping on Amazon anyway?",
-    text: "In the Vonguul Discord, type /amazon with any amazon.com product link. You get a link that supports Vonguul, at no extra cost to you.",
-    href: DISCORD_WEBSITE,
-    label: "Join the Discord",
-    testId: "amazon",
-  },
   {
     icon: UserPlus,
     title: "Bring someone",
@@ -58,7 +51,7 @@ const ways = [
 export default function Support() {
   usePageMeta({
     title: "Support Vonguul: Free Ways to Help - Vonguul",
-    description: "Free ways to support Vonguul: shop through our guides or the Discord /amazon command, invite someone, subscribe, and rate The Alignment Zone.",
+    description: "Free ways to support Vonguul: search Amazon or convert an Amazon product link here, invite someone, subscribe, and rate The Alignment Zone.",
   });
 
   return (
@@ -79,6 +72,8 @@ export default function Support() {
       </section>
       <main className="py-20 px-4">
         <div className="max-w-6xl mx-auto">
+          <AmazonTools />
+
           <section className="mb-16" aria-labelledby="ways-title" data-testid="section-ways-to-help">
             <h2 id="ways-title" className="font-serif text-3xl font-bold text-[#d9a520] text-center mb-3">
               More ways to help, all free
@@ -86,7 +81,7 @@ export default function Support() {
             <p className="text-muted-foreground text-center max-w-2xl mx-auto mb-8">
               None of these cost you anything. Pick whatever fits.
             </p>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid sm:grid-cols-2 gap-6 max-w-4xl mx-auto">
               {ways.map(({ icon: Icon, title, text, href, label, testId, internal }) => (
                 <div key={testId} className="border border-black/10 dark:border-white/10 rounded-lg p-6 flex flex-col" data-testid={`way-${testId}`}>
                   <Icon className="w-7 h-7 text-[#d9a520] mb-4" />
