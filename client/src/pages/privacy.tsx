@@ -8,8 +8,8 @@ const link = "text-primary hover:underline";
 export default function Privacy() {
   useScrollMemory();
   usePageMeta({
-    title: "Privacy Information - The Alignment Zone | Vonguulian Design",
-    description: "Privacy Policy for The Alignment Zone on Android, iPhone, iPad and the web: what stays on your device, what ads and purchases involve, and your choices.",
+    title: "Privacy Information - Vonguul apps",
+    description: "Privacy Policies for the Vonguul app (accounts, community and messages) and The Alignment Zone (what stays on your device, ads and purchases), and your choices.",
   });
 
   return (
@@ -24,6 +24,85 @@ export default function Privacy() {
 
       <div className="py-24 px-4 bg-white dark:bg-black">
         <div className="max-w-4xl mx-auto space-y-12">
+          <section id="vonguul-app" className="bg-primary/5 border border-primary/20 rounded-lg p-8" data-testid="section-vonguul-app-privacy">
+            <h2 className="font-serif text-3xl font-bold mb-6 text-primary">
+              Privacy Policy for the Vonguul app
+            </h2>
+            <p className="text-muted-foreground mb-4">Last updated: December 22, 2026</p>
+
+            <div className="space-y-8 text-lg leading-relaxed text-muted-foreground">
+              <p>
+                Vonguul ("we," "us," or "our") makes the Vonguul app (the "Vonguul App") for Android, iPhone and iPad. It
+                has accounts, news from Vonguul, community chat rooms, private messages, events and a members directory.
+                Everything in it follows one rule: do not impose yourself onto others without their consent. That rule
+                shapes how we handle your information too.
+              </p>
+
+              <div>
+                <h3 className={h3}>1. What we collect</h3>
+                <ul className="list-disc list-inside mb-4 space-y-1">
+                  <li><strong>Your email address and password</strong>, to create your account and sign you in. Your email is never shown to other people. Passwords are stored only in scrambled (hashed) form.</li>
+                  <li><strong>Your profile:</strong> username, display name, and, if you add them, a short bio, a profile photo and the pillar that interests you.</li>
+                  <li><strong>What you post:</strong> chat messages, comments, reactions, private messages, event replies and reports you send.</li>
+                  <li><strong>Settings and safety records:</strong> who you've blocked, your privacy choices, that you confirmed you're 18 or older and accepted the community rules, and, if moderators act on your account, a record of what they did and why.</li>
+                  <li><strong>Basic technical data:</strong> like any online service, our servers see your IP address and the time of each request, kept in short-lived server logs for security.</li>
+                </ul>
+                <p>We don't collect your location, contacts, browsing history, payment details or advertising identifiers.</p>
+              </div>
+
+              <div>
+                <h3 className={h3}>2. Who can see what</h3>
+                <ul className="list-disc list-inside space-y-1">
+                  <li>Other signed-in people can see your profile and what you post in community rooms and comments, unless one of you has blocked the other.</li>
+                  <li>You appear in the members directory only if you leave that setting on.</li>
+                  <li>Private messages are visible only to the people in the conversation. Moderators can't read them. If someone reports a private message, moderators see a copy of that one message.</li>
+                  <li>Moderators can see reports, the moderation log and staff notes, and can remove posts that break the community rules.</li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 className={h3}>3. Services we use</h3>
+                <ul className="list-disc list-inside space-y-1">
+                  <li><strong>Supabase</strong> hosts the database, accounts and profile photos (servers in the United States).</li>
+                  <li><strong>An email delivery service</strong> sends your sign-up and password codes.</li>
+                </ul>
+                <p className="mt-2">They process information only to run the Vonguul App for us. The Vonguul App has no ads and no analytics, does not track you across other apps or websites, and we don't sell your information.</p>
+              </div>
+
+              <div>
+                <h3 className={h3}>4. How long we keep it</h3>
+                <p>
+                  We keep your information while you have an account. When you delete your account, we delete your login,
+                  profile, photo, blocks, event replies and notifications, and empty the text of every message and comment
+                  you wrote. Copies of posts that moderators removed for breaking the rules, and reports, are kept in the
+                  moderation log to keep the community safe.
+                </p>
+              </div>
+
+              <div>
+                <h3 className={h3}>5. Your choices</h3>
+                <ul className="list-disc list-inside space-y-1">
+                  <li>Edit your profile, turn message requests off, or hide from the directory, at any time under You.</li>
+                  <li>Block anyone. Blocking works both ways.</li>
+                  <li>Delete your account in the app under You &gt; Delete account, or as described at <a href="/delete-account" className={link}>vonguul.com/delete-account</a>.</li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 className={h3}>6. Age</h3>
+                <p>The Vonguul App is for people 18 and older. If you believe someone under 18 has an account, contact us and we will remove it.</p>
+              </div>
+
+              <div>
+                <h3 className={h3}>7. Changes and contact</h3>
+                <p>
+                  We will post any changes on this page and update the date above, and announce important changes in the
+                  Vonguul App. Questions: use the contact details in section 7 of the policy below.
+                </p>
+              </div>
+            </div>
+          </section>
+
           <section className="bg-primary/5 border border-primary/20 rounded-lg p-8" data-testid="section-app-privacy">
             <h2 className="font-serif text-3xl font-bold mb-6 text-primary">
               Privacy Policy for The Alignment Zone

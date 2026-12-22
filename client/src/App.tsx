@@ -19,6 +19,7 @@ import Resources from "@/pages/Resources";
 import ArticleDetail from "@/pages/ArticleDetail";
 import Education from "@/pages/Education";
 import Privacy from "@/pages/privacy";
+import DeleteAccount from "@/pages/DeleteAccount";
 import AlignmentZone from "@/pages/AlignmentZone";
 import IPhone from "@/pages/IPhone";
 import GatesIndex from "@/pages/GatesIndex";
@@ -51,6 +52,7 @@ function Router() {
       <Route path="/resources/:slug" component={ArticleDetail} />
       <Route path="/education" component={Education} />
       <Route path="/privacy" component={Privacy} />
+      <Route path="/delete-account" component={DeleteAccount} />
       <Route path="/app" component={AlignmentZone} />
       <Route path="/iphone" component={IPhone} />
       <Route path="/gates" component={GatesIndex} />
