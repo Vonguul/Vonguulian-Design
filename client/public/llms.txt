@@ -8,7 +8,7 @@ We believe that a structured approach to how we handle Administration, Technolog
 
 We do not discriminate against anyone for anything other than mindset. Religion, politics and affiliations do not matter, as long as a person can follow the one rule with the betterment of society at the forefront.
 
-You cannot join Vonguul simply by expressing a desire to be a part. Everyone is tested, even the founding individuals, and future generations will be tested through a coming of age ceremony. Testing is not open to the public yet; the newsletter announces when it opens.
+You cannot join Vonguul simply by expressing a desire to be a part. Everyone is tested, even the founding individuals, and future generations will be tested through a coming of age ceremony. Testing is not open to the public yet; the newsletter announces when it opens. Anyone can take part (Discord, live Q&A, newsletter) without becoming a member.
 
 The name Vonguulian originally meant "From a negative place, that the people made great." Its root, Vonguul, means "From a negative place."
 
@@ -38,6 +38,8 @@ Human Design cheatsheets, sold on Gumroad (/basic-cheatsheets):
 - /music - Music
 - /basic-cheatsheets - Human Design cheatsheets
 - /support - Ways to support Vonguul
+- /take-part - What anyone can do without becoming a member
+- /ideas - Short reads in the founder's words (golden rule, culture, mindset, leadership, the name)
 
 ## Contact
 
