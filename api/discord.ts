@@ -101,9 +101,13 @@ export const ANSWERS: Record<string, Answer> = {
     title: "Joining Vonguul",
     url: `${SITE}/#joining`,
     description: [
-      "You cannot join Vonguul simply by expressing a desire to be a part. Everyone has to be tested, even the founding individuals. Future generations will experience this same testing through a coming of age ceremony.",
+      "**You don't have to join to take part.** Anyone here can read, talk and come to the live Q&A. None of that makes you a member or signs you up to be tested.",
+      "",
+      "Membership is separate. You cannot join Vonguul simply by expressing a desire to be a part. Everyone has to be tested, even the founding individuals. Future generations will experience this same testing through a coming of age ceremony.",
       "",
       `**Testing is not open to the public yet.** Subscribe at ${SITE}/join to hear when it opens.`,
+      "",
+      `What's open to everyone: ${SITE}/take-part`,
     ].join("\n"),
   },
   guide: {

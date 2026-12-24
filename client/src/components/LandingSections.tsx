@@ -45,6 +45,11 @@ export function OneRuleSection() {
         <Link href="/about" className="text-primary underline underline-offset-4 hover:opacity-80" data-testid="link-code-of-conduct">
           Read the Vonguulian Code of Conduct
         </Link>
+        <p className="mt-4">
+          <Link href="/ideas/golden-rule" className="text-primary underline underline-offset-4 hover:opacity-80" data-testid="link-golden-rule">
+            Where the rule came from
+          </Link>
+        </p>
       </div>
     </section>
   );
@@ -130,6 +135,13 @@ export function JoiningSection() {
         <p className="text-lg text-white font-semibold mb-10" data-testid="text-testing-status">
           Testing is not open to the public yet. Subscribe below to hear when it opens, and get our free
           guide, The Starting Point You Should've Had, as soon as you confirm.
+        </p>
+        <p className={`${bodyText} mb-10`} data-testid="text-take-part">
+          You don't have to join to take part. Anyone can talk with us and come to the live Q&amp;A.{" "}
+          <Link href="/take-part" className="text-primary underline underline-offset-4 hover:opacity-80" data-testid="link-take-part">
+            See what's open to everyone
+          </Link>
+          .
         </p>
         <div className="text-left bg-white text-black rounded-lg">
           <NewsletterSection />

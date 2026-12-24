@@ -27,6 +27,9 @@ import Zone from "@/pages/Zone";
 import Support from "@/pages/Support";
 import Transmissions from "@/pages/Transmissions";
 import Guide from "@/pages/Guide";
+import IdeaPage, { IdeasIndex } from "@/pages/Ideas";
+import TakePart from "@/pages/TakePart";
+import LiveQaBanner from "@/components/LiveQaBanner";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -60,6 +63,10 @@ function Router() {
       <Route path="/transmissions" component={Transmissions} />
       <Route path="/transmissions/:slug" component={Transmissions} />
       <Route path="/guides/:slug" component={Guide} />
+      {/* What anyone can do without becoming a member. */}
+      <Route path="/take-part" component={TakePart} />
+      <Route path="/ideas" component={IdeasIndex} />
+      <Route path="/ideas/:slug" component={IdeaPage} />
       <Route component={NotFound} />
     </Switch>
   );
@@ -70,6 +77,7 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <Header />
+        <LiveQaBanner />
         <Toaster />
         <Router />
         <Analytics />

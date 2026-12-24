@@ -1,5 +1,13 @@
 import { Youtube, Instagram, Twitter, Mail } from "lucide-react";
 import { SiTiktok, SiDiscord } from "react-icons/si";
+import { Link } from "wouter";
+
+const pages = [
+  { href: "/take-part", label: "Take part" },
+  { href: "/ideas", label: "Ideas" },
+  { href: "/transmissions", label: "Transmissions" },
+  { href: "/support", label: "Support Vonguul" },
+];
 
 interface SocialLink {
   icon: typeof Youtube | typeof SiTiktok;
@@ -43,6 +51,13 @@ export default function SocialFooter() {
             );
           })}
         </div>
+        <nav aria-label="Footer" className="flex flex-wrap justify-center gap-x-6 gap-y-1 mb-6">
+          {pages.map((p) => (
+            <Link key={p.href} href={p.href} className="text-white/80 hover:text-primary py-2" data-testid={`link-footer-${p.href.slice(1)}`}>
+              {p.label}
+            </Link>
+          ))}
+        </nav>
         <p className="text-center text-white/60 text-sm" data-testid="text-copyright">
           © 2024 Vonguulian Design. All rights reserved.
         </p>
