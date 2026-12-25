@@ -17,8 +17,8 @@ export const PLAY_URL_GATES =
   "https://play.google.com/store/apps/details?id=com.alignment.zone&referrer=utm_source%3Dvonguul.com%26utm_medium%3Dwebsite%26utm_campaign%3Dgate-pages";
 export const DISCORD_URL = "https://discord.gg/z5AJnTgkEt";
 
-interface Option { text: string; aligned: boolean; feedback: string }
-interface Card { id: string; text: string; options: Option[] }
+export interface Option { text: string; aligned: boolean; feedback: string }
+export interface Card { id: string; text: string; options: Option[] }
 interface GateRef { n: number; name: string }
 interface Channel { other: number; otherName: string; name: string; line: string; center: string }
 interface Gate {
@@ -27,7 +27,7 @@ interface Gate {
   prev: GateRef; next: GateRef; cards: Card[];
 }
 
-function PracticeCard({ card, gate }: { card: Card; gate: number }) {
+export function PracticeCard({ card, gate }: { card: Card; gate: number }) {
   const [picked, setPicked] = useState<number | null>(null);
   return (
     <div className="bg-white/5 border border-white/10 rounded-lg p-6" data-testid={`card-${card.id}`}>
@@ -135,7 +135,9 @@ export default function GatePage() {
                 </li>
                 {gate.channels.map((c) => (
                   <li key={c.other}>
-                    <strong className="text-white">Channel {Math.min(gate.n, c.other)}-{Math.max(gate.n, c.other)}, {c.name}:</strong>{" "}
+                    <Link href={`/channels/${Math.min(gate.n, c.other)}-${Math.max(gate.n, c.other)}`} className="font-bold text-primary underline underline-offset-4">
+                      Channel {Math.min(gate.n, c.other)}-{Math.max(gate.n, c.other)}, {c.name}
+                    </Link>:{" "}
                     with{" "}
                     <Link href={`/gates/${c.other}`} className="text-primary underline underline-offset-4">
                       Gate {c.other}, {c.otherName}

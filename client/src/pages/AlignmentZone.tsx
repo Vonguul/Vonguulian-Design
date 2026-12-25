@@ -24,9 +24,9 @@ const SCREENS = [
 export default function AlignmentZone() {
   useScrollMemory();
   usePageMeta({
-    title: "The Alignment Zone: Human Design App - Vonguul",
+    title: "Human Design App: See Your Chart, Then Practice It | The Alignment Zone",
     description:
-      "The Alignment Zone turns your Human Design chart into daily practice: real-life choice cards with feedback, guided audio, stories and a live transit scanner. Free on Google Play, with early access on iPhone and iPad.",
+      "Enter your birth details to see your Human Design chart, then practice with real-life choice cards made for it, with feedback on every answer. Free on Google Play. Early access on iPhone and iPad.",
   });
 
   return (
@@ -65,6 +65,10 @@ export default function AlignmentZone() {
             New to the gates?{" "}
             <Link href="/gates" className="underline hover:text-white" data-testid="link-gates">
               Read all 64 Human Design gates in plain words
+            </Link>
+            , or{" "}
+            <Link href="/channels" className="underline hover:text-white" data-testid="link-channels">
+              the 36 channels
             </Link>
           </p>
         </div>

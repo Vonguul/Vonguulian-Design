@@ -23,6 +23,8 @@ import AlignmentZone from "@/pages/AlignmentZone";
 import IPhone from "@/pages/IPhone";
 import GatesIndex from "@/pages/GatesIndex";
 import GatePage from "@/pages/GatePage";
+import ChannelPage from "@/pages/ChannelPage";
+import ChannelsIndex from "@/pages/ChannelsIndex";
 import Zone from "@/pages/Zone";
 import Support from "@/pages/Support";
 import Transmissions from "@/pages/Transmissions";
@@ -58,6 +60,8 @@ function Router() {
       <Route path="/iphone" component={IPhone} />
       <Route path="/gates" component={GatesIndex} />
       <Route path="/gates/:n" component={GatePage} />
+      <Route path="/channels" component={ChannelsIndex} />
+      <Route path="/channels/:pair" component={ChannelPage} />
       <Route path="/zone" component={Zone} />
       <Route path="/support" component={Support} />
       <Route path="/transmissions" component={Transmissions} />

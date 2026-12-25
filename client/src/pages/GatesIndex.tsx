@@ -47,7 +47,8 @@ export default function GatesIndex() {
         <h1 className="font-serif text-4xl md:text-5xl font-bold mb-6" data-testid="text-page-title">The 64 Gates in Plain Words</h1>
         <p className="text-lg text-white/80 max-w-3xl mb-4">
           In Human Design, a gate is one of 64 themes, each a way of thinking, feeling or acting that shows up in your
-          chart. The gates sit in nine centers, and two gates joined together make a channel. Each page below explains one
+          chart. The gates sit in nine centers, and two gates joined together make a{" "}
+          <Link href="/channels" className="text-primary underline underline-offset-4">channel</Link>. Each page below explains one
           gate in everyday words, with a practice card from The Alignment Zone to try.
         </p>
         <p className="text-sm text-white/55 max-w-3xl mb-10">
