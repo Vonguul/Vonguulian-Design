@@ -29,6 +29,8 @@ Human Design cheatsheets, sold on Gumroad (/basic-cheatsheets):
 
 ## Core Pages
 
+- The 64 Human Design gates in plain words (/gates)
+- The 36 Human Design channels in plain words (/channels)
 - / - Home: the one rule, the five pillars, joining, culture, what we are building, and the meaning of the name
 - /about - Origin story, Code of Conduct, core pillars and administration
 - /future - Future vision and technology
