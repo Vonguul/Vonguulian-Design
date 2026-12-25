@@ -1,26 +1,27 @@
 import { useState } from "react";
 import { Link } from "wouter";
 import { X } from "lucide-react";
-import { DISCORD_WEBSITE, LIVE_QA, qaIsAhead } from "@/lib/liveQa";
+import { DISCORD_WEBSITE, nextQa } from "@/lib/liveQa";
 
-const KEY = `vonguul-qa-banner-${LIVE_QA.id}`;
+const key = (id: string) => `vonguul-qa-banner-${id}`;
 
-function wasClosed() {
+function wasClosed(id: string) {
   try {
-    return localStorage.getItem(KEY) === "closed";
+    return localStorage.getItem(key(id)) === "closed";
   } catch {
     return false;
   }
 }
 
-/** A slim strip under the header until the live Q&A is over. Visitors can close it for good. */
+/** A slim strip under the header for the next live Q&A. Closing it hides that call only; the next one shows again. */
 export default function LiveQaBanner() {
-  const [closed, setClosed] = useState(wasClosed);
-  if (closed || !qaIsAhead()) return null;
+  const [closedId, setClosedId] = useState("");
+  const qa = nextQa();
+  if (!qa || closedId === qa.id || wasClosed(qa.id)) return null;
   const close = () => {
-    setClosed(true);
+    setClosedId(qa.id);
     try {
-      localStorage.setItem(KEY, "closed");
+      localStorage.setItem(key(qa.id), "closed");
     } catch {
       // private browsing: it just comes back on the next visit
     }
@@ -29,7 +30,7 @@ export default function LiveQaBanner() {
     <aside aria-label="Live Q&A" className="bg-[#d9a520] text-black" data-testid="banner-live-qa">
       <div className="max-w-7xl mx-auto pl-4 pr-2 py-1 flex items-center gap-3">
         <p className="flex-1 text-sm md:text-base leading-snug py-2">
-          <strong>Live Q&amp;A with the founder:</strong> {LIVE_QA.when}, on Discord. Open to anyone, no membership needed.{" "}
+          <strong>Live Q&amp;A with the founder:</strong> {qa.when}, on Discord. Open to anyone, no membership needed.{" "}
           <a href={DISCORD_WEBSITE} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-2" data-testid="link-qa-discord">
             Open the Discord
           </a>{" "}
