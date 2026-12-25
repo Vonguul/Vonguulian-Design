@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { useLocation } from "wouter";
 
 interface PageMetaOptions {
   title: string;
@@ -13,6 +14,21 @@ export function usePageMeta({
   ogTitle,
   ogDescription,
 }: PageMetaOptions) {
+  const [path] = useLocation();
+
+  // Each page tells search engines its own address (index.html is shared, so it can't)
+  useEffect(() => {
+    const url = `https://vonguul.com${path === "/" || path === "/join" ? "/" : path.replace(/\/+$/, "")}`;
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.setAttribute("rel", "canonical");
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute("href", url);
+    document.querySelector('meta[property="og:url"]')?.setAttribute("content", url);
+  }, [path]);
+
   useEffect(() => {
     // Update document title
     document.title = title;
