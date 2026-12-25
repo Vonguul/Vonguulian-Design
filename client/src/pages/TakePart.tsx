@@ -5,7 +5,7 @@ import { usePageMeta } from "@/hooks/usePageMeta";
 import { useScrollMemory } from "@/hooks/useScrollMemory";
 import SocialFooter from "@/components/SocialFooter";
 import BottomNavigation from "@/components/BottomNavigation";
-import { DISCORD_WEBSITE, LIVE_QA, qaIsAhead } from "@/lib/liveQa";
+import { DISCORD_WEBSITE, nextQa } from "@/lib/liveQa";
 
 const heading = "font-serif text-3xl font-bold text-[#ffc534] mb-4";
 const body = "text-lg text-white/80 leading-relaxed";
@@ -25,6 +25,7 @@ export default function TakePart() {
     title: "Take Part Without Joining - Vonguul",
     description: "Anyone can talk with us, come to the live Q&A and read along. Taking part doesn't make you a member of Vonguul or sign you up to be tested.",
   });
+  const qa = nextQa();
   return (
     <div className="min-h-screen bg-black text-white">
       <main id="main-content" className="max-w-3xl mx-auto px-4 py-16">
@@ -34,9 +35,9 @@ export default function TakePart() {
           nobody will test you for it.
         </p>
 
-        {qaIsAhead() && (
+        {qa && (
           <section className="border border-primary rounded-lg p-6 md:p-8 mb-14" aria-labelledby="qa-title" data-testid="card-next-qa">
-            <h2 id="qa-title" className="font-serif text-2xl md:text-3xl font-bold mb-3">Next live Q&amp;A: {LIVE_QA.when}</h2>
+            <h2 id="qa-title" className="font-serif text-2xl md:text-3xl font-bold mb-3">Next live Q&amp;A: {qa.when}</h2>
             <p className={`${body} mb-6`}>
               It's a voice call in the Town Hall room on our Discord. Bring a question, or just listen. If you'd rather not
               speak, type your question in the chat.
