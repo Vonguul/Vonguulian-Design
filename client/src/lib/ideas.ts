@@ -1,6 +1,7 @@
 /**
- * Written versions of the founder's videos, at /ideas and /ideas/:slug. Each page's text is
- * /public/ideas/<slug>.md and uses only what the founder says in the video. `video` is added once that video is public.
+ * Short reads at /ideas and /ideas/:slug. Each page's text is /public/ideas/<slug>.md. The first six are written
+ * versions of the founder's videos and use only what the founder says there; `video` is added once that video is
+ * public. The later ones come from answers the founder gave to people's questions on Threads.
  */
 export interface Idea {
   slug: string;
@@ -42,5 +43,20 @@ export const IDEAS: Idea[] = [
     slug: "what-vonguul-means",
     title: "What the Name Vonguul Means",
     description: "Vonguul means \"from a negative place.\" Three more letters change the meaning to a place that the people made positive.",
+  },
+  {
+    slug: "feeling-guilty-for-saying-no",
+    title: "Feeling Guilty for Saying No",
+    description: "If you'd want someone to be able to tell you no without paying for it, then your no should be allowed too. Where the guilt comes from, and how to check it.",
+  },
+  {
+    slug: "when-a-yes-is-not-a-yes",
+    title: "When a Yes Isn't Really a Yes",
+    description: "A yes from someone who doesn't feel free to say no isn't really consent. Two questions that help you notice, and what children learn from it.",
+  },
+  {
+    slug: "holidays-your-own-way",
+    title: "Doing the Holidays Your Own Way Without Shutting Your Parents Out",
+    description: "Your parents are allowed to be disappointed, and you're allowed to do it your way anyway. How to make it a plan instead of a rejection.",
   },
 ];

@@ -436,6 +436,21 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://vonguul.com/ideas/feeling-guilty-for-saying-no</loc>
+    <priority>0.8</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://vonguul.com/ideas/when-a-yes-is-not-a-yes</loc>
+    <priority>0.8</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://vonguul.com/ideas/holidays-your-own-way</loc>
+    <priority>0.8</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://vonguul.com/channels</loc>
     <priority>0.8</priority>
     <changefreq>monthly</changefreq>
