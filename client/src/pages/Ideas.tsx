@@ -5,6 +5,7 @@ import remarkGfm from "remark-gfm";
 import { ArrowRight, PlayCircle } from "lucide-react";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useScrollMemory } from "@/hooks/useScrollMemory";
+import NewsletterSection from "@/components/NewsletterSection";
 import SocialFooter from "@/components/SocialFooter";
 import BottomNavigation from "@/components/BottomNavigation";
 import { IDEAS } from "@/lib/ideas";
@@ -16,14 +17,14 @@ export function IdeasIndex() {
   useScrollMemory();
   usePageMeta({
     title: "Ideas Behind Vonguul, in the Founder's Words - Vonguul",
-    description: "Short reads from the founder of Vonguul: the golden rule and where it falls apart, culture, mindset, leadership and what the name means.",
+    description: "Short reads from the founder of Vonguul: the golden rule and where it falls apart, saying no without guilt, family, culture, mindset and leadership.",
   });
   return (
     <div className="min-h-screen bg-black text-white">
       <main id="main-content" className="max-w-3xl mx-auto px-4 py-16">
         <p className={eyebrow}>Ideas</p>
         <h1 className="font-serif text-4xl md:text-5xl font-bold mb-6">In the founder's words</h1>
-        <p className="text-lg text-white/80 leading-relaxed mb-12">Short reads taken from the founder's videos. Start with the golden rule.</p>
+        <p className="text-lg text-white/80 leading-relaxed mb-12">Short reads from the founder's videos and conversations. Start with the golden rule.</p>
         <ul data-testid="list-ideas">
           {IDEAS.map((idea) => (
             <li key={idea.slug} className="border-t border-primary/30">
@@ -34,6 +35,14 @@ export function IdeasIndex() {
             </li>
           ))}
         </ul>
+        <div className="mt-16">
+          <NewsletterSection
+            variant="dark"
+            place="ideas"
+            title="Get Vonguul's updates by email"
+            description="New reads and what we're building arrive by email first. Subscribe and get our free guide, The Starting Point You Should've Had, as soon as you confirm."
+          />
+        </div>
       </main>
       <SocialFooter />
       <BottomNavigation />
@@ -110,6 +119,14 @@ export default function IdeaPage() {
                 <ArrowRight className="w-4 h-4 shrink-0" />
               </Link>
               <Link href="/take-part" className={link} data-testid="link-idea-take-part">Take part, no joining needed</Link>
+            </div>
+            <div className="mt-16">
+              <NewsletterSection
+                variant="dark"
+                place="ideas"
+                title="Get Vonguul's updates by email"
+                description="New reads and what we're building arrive by email first. Subscribe and get our free guide, The Starting Point You Should've Had, as soon as you confirm."
+              />
             </div>
           </article>
         )}
