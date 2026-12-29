@@ -1,4 +1,4 @@
-Vonguul is a small team running a lot at once: The Alignment Zone app, two product-guide sites (Vonguul Picks and Vonguul Clarity), a newsletter and a Discord community. We post short videos every day on TikTok, Instagram, Threads and Pinterest, and nobody on the team edits video full time.
+Vonguul is a small team running a lot at once: The Alignment Zone app, vonguul.com, a newsletter and a Discord community. We post short videos every day on TikTok, Instagram, Threads and Pinterest, and nobody on the team edits video full time.
 
 Here is how that works, including where we use ElevenLabs. None of it needs a studio, and most of it can be copied with a laptop and an afternoon.
 

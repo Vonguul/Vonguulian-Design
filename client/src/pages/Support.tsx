@@ -1,9 +1,8 @@
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { Button } from "@/components/ui/button";
-import { Heart, ArrowRight, Compass, ExternalLink, UserPlus, Mail, Star, MessageCircle, AudioLines } from "lucide-react";
+import { Heart, ArrowRight, UserPlus, Mail, Star, MessageCircle, AudioLines } from "lucide-react";
 import { Link } from "wouter";
 import NewsletterSection from "@/components/NewsletterSection";
-import AmazonTools from "@/components/AmazonTools";
 
 // Tracked Discord invites (see C:\Users\laker\Documents\Vonguul Discord\invites.json)
 const DISCORD_WEBSITE = "https://discord.gg/z5AJnTgkEt";
@@ -51,7 +50,7 @@ const ways = [
 export default function Support() {
   usePageMeta({
     title: "Support Vonguul: Free Ways to Help - Vonguul",
-    description: "Free ways to support Vonguul: search Amazon or convert an Amazon product link here, invite someone, subscribe, and rate The Alignment Zone.",
+    description: "Free ways to support Vonguul: invite someone, get the newsletter, rate The Alignment Zone, and join the conversation.",
   });
 
   return (
@@ -72,11 +71,9 @@ export default function Support() {
       </section>
       <main className="py-20 px-4">
         <div className="max-w-6xl mx-auto">
-          <AmazonTools />
-
           <section className="mb-16" aria-labelledby="ways-title" data-testid="section-ways-to-help">
             <h2 id="ways-title" className="font-serif text-3xl font-bold text-[#d9a520] text-center mb-3">
-              More ways to help, all free
+              Ways to help, all free
             </h2>
             <p className="text-muted-foreground text-center max-w-2xl mx-auto mb-8">
               None of these cost you anything. Pick whatever fits.
@@ -100,32 +97,6 @@ export default function Support() {
               ))}
             </div>
           </section>
-
-          <div className="max-w-3xl mx-auto bg-[#d9a520]/5 border border-[#d9a520]/20 rounded-lg p-8 md:p-12 text-center mb-10">
-            <Compass className="w-10 h-10 text-[#d9a520] mx-auto mb-5" />
-            <h2 className="font-serif text-3xl font-bold text-[#d9a520] mb-5">
-              Choose with intention
-            </h2>
-            <div className="space-y-4 text-muted-foreground leading-relaxed">
-              <p>Vonguul shares trending products, useful tools, and actual resources from partners we believe can help you and indirectly support human progress. When you choose to explore or purchase through one of those recommendations, you can support the work here in passing.</p>
-              <p>
-                There is no pressure and no extra cost to you. Simply use the recommendations when they genuinely serve you.
-              </p>
-            </div>
-            <div className="flex justify-center mt-8">
-              <Link href="/about">
-                <Button
-                  variant="outline"
-                  size="lg"
-                  className="rounded-full px-8 gap-2 border-[#d9a520] text-[#d9a520] hover:bg-[#d9a520] hover:text-black"
-                  data-testid="button-learn-about-vonguul"
-                >
-                  Learn About Vonguul
-                  <ArrowRight className="w-4 h-4" />
-                </Button>
-              </Link>
-            </div>
-          </div>
 
           <div className="max-w-3xl mx-auto border border-black/10 dark:border-white/10 rounded-lg p-8 mb-12">
             <h2 className="font-serif text-2xl font-bold text-center mb-4">
@@ -161,72 +132,6 @@ export default function Support() {
             </div>
           </section>
 
-          <section className="mb-12" aria-labelledby="recommendations-title">
-            <div className="text-center mb-6">
-              <h2 id="recommendations-title" className="font-serif text-3xl font-bold text-[#d9a520] mb-3">
-                Explore Vonguul Picks
-              </h2>
-              <p className="text-muted-foreground max-w-2xl mx-auto">
-                Browse the recommendations directly below. If something genuinely serves you, choosing it through Vonguul Picks helps support the work behind Vonguul.
-              </p>
-            </div>
-            <div className="rounded-lg overflow-hidden border border-black/10 dark:border-white/10 bg-black shadow-lg">
-              <iframe
-                src="https://vonguul-picks.vercel.app/"
-                className="w-full h-[70vh] min-h-[620px] border-0"
-                title="Vonguul Picks affiliate recommendations"
-                loading="lazy"
-                referrerPolicy="strict-origin-when-cross-origin"
-                data-testid="iframe-vonguul-picks"
-              />
-            </div>
-            <div className="flex justify-center mt-4">
-              <a
-                href="https://vonguul-picks.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Button variant="outline" className="rounded-full gap-2">
-                  Open Vonguul Picks in a new tab
-                  <ExternalLink className="w-4 h-4" />
-                </Button>
-              </a>
-            </div>
-          </section>
-
-          <section className="mb-12" aria-labelledby="clarity-title">
-            <div className="text-center mb-6">
-              <h2 id="clarity-title" className="font-serif text-3xl font-bold text-[#d9a520] mb-3">
-                Explore Vonguulian Clarity
-              </h2>
-              <p className="text-muted-foreground max-w-2xl mx-auto">
-                Discover metaphysical products and practical services designed to support clarity, reflection, and intentional growth.
-              </p>
-            </div>
-            <div className="rounded-lg overflow-hidden border border-black/10 dark:border-white/10 bg-black shadow-lg">
-              <iframe
-                src="https://vonguulian-clarity.vercel.app/"
-                className="w-full h-[70vh] min-h-[620px] border-0"
-                title="Vonguulian Clarity metaphysical products and practical services"
-                loading="lazy"
-                referrerPolicy="strict-origin-when-cross-origin"
-                data-testid="iframe-vonguulian-clarity"
-              />
-            </div>
-            <div className="flex justify-center mt-4">
-              <a
-                href="https://vonguulian-clarity.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Button variant="outline" className="rounded-full gap-2">
-                  Open Vonguulian Clarity in a new tab
-                  <ExternalLink className="w-4 h-4" />
-                </Button>
-              </a>
-            </div>
-          </section>
-
           <div className="max-w-3xl mx-auto mb-10">
             <NewsletterSection
               place="support"
@@ -237,7 +142,7 @@ export default function Support() {
 
           <div className="max-w-3xl mx-auto bg-black text-white rounded-lg p-6 md:p-8 text-center">
             <p className="text-sm text-white/60 leading-relaxed">
-              Affiliate disclosure: Vonguul may earn a small commission from qualifying purchases made through some of our recommendation links. This does not change the price you pay, and we only want you to choose what is right for you. As an Amazon Associate, Vonguul earns from qualifying purchases. Vonguul also earns a commission when someone subscribes to ElevenLabs through our link.
+              Affiliate disclosure: Vonguul earns a commission when someone subscribes to ElevenLabs through our link. This does not change the price you pay.
             </p>
           </div>
 

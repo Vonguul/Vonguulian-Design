@@ -18,7 +18,6 @@ The name Vonguulian originally meant "From a negative place, that the people mad
 - Crowned Druul: a media company, starting as a joint affiliation project with Crowned Influences, Gludinia; our games are made under Crowned Druul
 - The Marketing Company (name pending)
 - G&B Taxes: an existing business selected as the first candidate for expansion and development
-- Vonguul Picks (vonguul-picks.vercel.app) and Vonguul Clarity (vonguulian-clarity.vercel.app): product guides whose purchases support Vonguul
 
 ## Products
 
