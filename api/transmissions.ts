@@ -9,7 +9,8 @@
 //     public-content rules (the monthly routine drafts them; the owner says "send it" for each);
 //   - older issues appear only if the owner adds their id to ALSO_PUBLISH;
 //   - the welcome guide ("The Starting Point You Should've Had") has its own page, /starting-point;
-//   - a greeting line that addresses readers as "Vonguulian(s)" is removed (the owner's rule).
+//   - a greeting line that addresses readers as "Vonguulian(s)" is removed (the owner's rule);
+//   - paragraphs about Vonguul Picks, Vonguul Clarity or Amazon are removed (closed 2026-12-29).
 // Bodies are sanitized before they leave this function, because the page renders them as HTML.
 
 const API = "https://api.buttondown.com/v1";
@@ -39,6 +40,7 @@ export function cleanBody(html: string): string {
   return (html || "")
     .replace(/<!--[\s\S]*?-->/g, "")
     .replace(/<p>\s*(?:dear\s+)?vonguulians?\s*[,!.:]?\s*<\/p>/gi, "") // greeting addressed to readers
+    .replace(/<p\b[^>]*>(?:(?!<\/p>)[\s\S])*?(?:vonguul-picks|vonguulian-clarity|amazon associate)[\s\S]*?<\/p>/gi, "") // closed shopping sites
     .replace(/<(script|style|iframe|object|embed|form|input|button|textarea|select)\b[\s\S]*?<\/\1\s*>/gi, "")
     .replace(/<(script|style|iframe|object|embed|form|input|button|textarea|select|link|meta|base)\b[^>]*\/?>/gi, "")
     .replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, "")
