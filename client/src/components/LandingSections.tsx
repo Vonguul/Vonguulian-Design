@@ -236,7 +236,7 @@ export function BuildingSection() {
         <p className={`${bodyText} max-w-3xl mx-auto mb-12`}>
           These businesses fund Vonguul's growth.
         </p>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {ventures.map(({ icon: Icon, title, text, href, linkLabel }) => (
             <div key={title} className={card} data-testid={`venture-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}>
               <Icon className="w-8 h-8 text-primary mb-4" />
