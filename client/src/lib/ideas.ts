@@ -1,13 +1,15 @@
 /**
  * Short reads at /ideas and /ideas/:slug. Each page's text is /public/ideas/<slug>.md. The first six are written
- * versions of the founder's videos and use only what the founder says there; `video` is added once that video is
- * public. The later ones come from answers the founder gave to people's questions on Threads.
+ * versions of the founder's videos and use only what the founder says there; `video` (its YouTube id) is added once that
+ * video is public, with its cover in /public/media/founder/<slug>.webp. The later ones come from answers the founder gave to people's questions on Threads.
  */
 export interface Idea {
   slug: string;
   title: string;
   description: string;
   video?: string;
+  /** The cover picture, when it isn't named after the slug */
+  cover?: string;
 }
 
 export const IDEAS: Idea[] = [
@@ -16,23 +18,26 @@ export const IDEAS: Idea[] = [
     title: "The Golden Rule, and the One Case Where It Falls Apart",
     description:
       "Do unto others as you would have them do unto you works, except in one case. Here's where the golden rule falls apart, and the one rule Vonguul uses instead.",
-    video: "https://youtube.com/shorts/eCczV7UN0pA",
+    video: "eCczV7UN0pA",
+    cover: "one-rule",
   },
   {
     slug: "why-i-started-vonguul",
     title: "Why I Started Vonguul",
     description: "Years of listening to people with the same complaints and the same problems, and what the founder of Vonguul decided to do about it.",
-    video: "https://youtube.com/shorts/MORQ2MofRzw",
+    video: "MORQ2MofRzw",
   },
   {
     slug: "culture-not-just-a-community",
     title: "The Difference Between a Community and a Culture",
     description: "A community is the people. The culture is what the people do together. Why Vonguul is a culture, not just a community.",
+    video: "WgZ54YNPXhw",
   },
   {
     slug: "mindset-not-demographics",
     title: "Mindset, Not Demographics",
     description: "Not your race, not your religion, not the choices you've made for yourself. The only thing Vonguul cares about is your mindset.",
+    video: "hP-BljyazHk",
   },
   {
     slug: "leaders-not-workers",

@@ -1,4 +1,5 @@
 import { Link } from "wouter";
+import FounderVideo from "@/components/FounderVideo";
 import NewsletterSection from "@/components/NewsletterSection";
 import {
   Scale,
@@ -32,6 +33,10 @@ export function OneRuleSection() {
         >
           &ldquo;Do not impose yourself onto others without their consent.&rdquo;
         </blockquote>
+        <div className="flex flex-col items-center gap-3 mb-10">
+          <FounderVideo id="Hzv1bTMUGRg" cover="one-rule" title="Vonguul's one rule, from the founder" />
+          <p className="text-sm text-white/70">Hear it from the founder in 24 seconds.</p>
+        </div>
         <p className={`${bodyText} mb-6`}>
           We do not discriminate against anyone for anything other than your mindset. We do not care
           about your religion, your politics, or your affiliations. As long as you are capable of
