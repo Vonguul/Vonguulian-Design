@@ -2,10 +2,11 @@ import { useEffect, useState } from "react";
 import { Link, useRoute } from "wouter";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { ArrowRight, PlayCircle } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { pageData } from "@/lib/pageData";
 import { useScrollMemory } from "@/hooks/useScrollMemory";
+import FounderVideo from "@/components/FounderVideo";
 import NewsletterSection from "@/components/NewsletterSection";
 import SocialFooter from "@/components/SocialFooter";
 import BottomNavigation from "@/components/BottomNavigation";
@@ -96,10 +97,9 @@ export default function IdeaPage() {
             <p className={eyebrow}>From the founder of Vonguul</p>
             <h1 className="font-serif text-4xl md:text-5xl font-bold mb-8" data-testid="text-idea-title">{idea.title}</h1>
             {idea.video && (
-              <a href={idea.video} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-2 mb-10 ${link}`} data-testid="link-idea-video">
-                <PlayCircle className="w-5 h-5" />
-                Watch the video
-              </a>
+              <div className="mb-10">
+                <FounderVideo key={idea.video} id={idea.video} cover={idea.cover ?? idea.slug} title={idea.title} />
+              </div>
             )}
             {error && <p className="text-white/80">The text couldn't load. Please refresh the page.</p>}
             {!content && !error && <p className="text-white/60">Loading...</p>}
