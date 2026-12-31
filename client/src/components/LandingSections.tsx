@@ -14,7 +14,6 @@ import {
   Clapperboard,
   Megaphone,
   Calculator,
-  ShoppingBag,
 } from "lucide-react";
 
 const sectionHeading = "font-serif text-4xl md:text-5xl font-bold mb-6 text-[#ffc534]";
@@ -200,7 +199,6 @@ type Venture = {
   title: string;
   text: string;
   href?: string;
-  external?: boolean;
   linkLabel?: string;
 };
 
@@ -227,14 +225,6 @@ const ventures: Venture[] = [
     title: "G&B Taxes",
     text: "An existing business, selected as the first candidate for expansion and development toward our larger plan.",
   },
-  {
-    icon: ShoppingBag,
-    title: "Vonguul Picks & Vonguul Clarity",
-    text: "Product guides for home organization and for self-understanding. Shopping through them supports Vonguul (we earn a commission on qualifying purchases).",
-    href: "https://vonguul-picks.vercel.app/",
-    external: true,
-    linkLabel: "Visit Vonguul Picks",
-  },
 ];
 
 export function BuildingSection() {
@@ -246,25 +236,13 @@ export function BuildingSection() {
         <p className={`${bodyText} max-w-3xl mx-auto mb-12`}>
           These businesses fund Vonguul's growth.
         </p>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {ventures.map(({ icon: Icon, title, text, href, external, linkLabel }) => (
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {ventures.map(({ icon: Icon, title, text, href, linkLabel }) => (
             <div key={title} className={card} data-testid={`venture-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}>
               <Icon className="w-8 h-8 text-primary mb-4" />
               <h3 className="font-serif text-xl font-bold text-white mb-2">{title}</h3>
               <p className="text-sm text-white/70 leading-relaxed mb-4">{text}</p>
-              {href && external && (
-                <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
-                  <a href={href} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4 hover:opacity-80">
-                    {linkLabel}
-                  </a>
-                  {title.includes("Clarity") && (
-                    <a href="https://vonguulian-clarity.vercel.app/" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4 hover:opacity-80">
-                      Visit Vonguul Clarity
-                    </a>
-                  )}
-                </div>
-              )}
-              {href && !external && (
+              {href && (
                 <Link href={href} className="text-sm text-primary underline underline-offset-4 hover:opacity-80">
                   {linkLabel}
                 </Link>
