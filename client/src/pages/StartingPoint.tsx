@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { pageData } from "@/lib/pageData";
 import { useScrollMemory } from "@/hooks/useScrollMemory";
 import SocialFooter from "@/components/SocialFooter";
 import BottomNavigation from "@/components/BottomNavigation";
@@ -18,10 +19,11 @@ export default function StartingPoint() {
     title: "The Starting Point You Should've Had - Vonguul",
     description: "A free Vonguul guide to three key areas of life: purpose, money and relationships.",
   });
-  const [content, setContent] = useState<string | null>(null);
+  const [content, setContent] = useState<string | null>(() => pageData("/guides/starting-point.md"));
   const [error, setError] = useState(false);
 
   useEffect(() => {
+    if (pageData("/guides/starting-point.md")) return;
     fetch("/guides/starting-point.md")
       .then((r) => {
         if (!r.ok) throw new Error(String(r.status));

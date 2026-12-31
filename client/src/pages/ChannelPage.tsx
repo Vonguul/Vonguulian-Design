@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useLocation, useRoute } from "wouter";
 import { ExternalLink, Smartphone } from "lucide-react";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { pageData } from "@/lib/pageData";
 import { useScrollMemory } from "@/hooks/useScrollMemory";
 import { Button } from "@/components/ui/button";
 import SocialFooter from "@/components/SocialFooter";
@@ -39,7 +40,7 @@ export default function ChannelPage() {
   const pair = params?.pair ?? "";
   const nums = /^(\d{1,2})-(\d{1,2})$/.exec(pair)?.slice(1).map(Number);
   const id = nums ? `${Math.min(...nums)}-${Math.max(...nums)}` : "";
-  const [channel, setChannel] = useState<Channel | null>(null);
+  const [channel, setChannel] = useState<Channel | null>(() => pageData(`/data/channels/${id}.json`));
   const [missing, setMissing] = useState(false);
 
   usePageMeta({
@@ -57,9 +58,10 @@ export default function ChannelPage() {
   }, [id, pair, setLocation]);
 
   useEffect(() => {
-    setChannel(null);
+    const ready = pageData<Channel>(`/data/channels/${id}.json`);
+    setChannel(ready);
     setMissing(!id);
-    if (!id) return;
+    if (!id || ready) return;
     let current = true;
     fetch(`/data/channels/${id}.json`)
       .then((r) => {

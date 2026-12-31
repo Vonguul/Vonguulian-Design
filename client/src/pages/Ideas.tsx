@@ -4,6 +4,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { ArrowRight, PlayCircle } from "lucide-react";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { pageData } from "@/lib/pageData";
 import { useScrollMemory } from "@/hooks/useScrollMemory";
 import NewsletterSection from "@/components/NewsletterSection";
 import SocialFooter from "@/components/SocialFooter";
@@ -61,14 +62,15 @@ export default function IdeaPage() {
     title: idea ? `${idea.title} - Vonguul` : "Page not found - Vonguul",
     description: idea?.description ?? "This page isn't here.",
   });
-  const [content, setContent] = useState<string | null>(null);
+  const [content, setContent] = useState<string | null>(() => pageData(`/ideas/${slug}.md`));
   const [error, setError] = useState(false);
 
   useEffect(() => {
     let current = true;
-    setContent(null);
+    const ready = pageData<string>(`/ideas/${slug}.md`);
+    setContent(ready);
     setError(false);
-    if (!idea) return;
+    if (!idea || ready) return;
     fetch(`/ideas/${slug}.md`)
       .then((r) => {
         if (!r.ok) throw new Error(String(r.status));

@@ -3,6 +3,7 @@ import { Link, useRoute } from "wouter";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { pageData } from "@/lib/pageData";
 import { useScrollMemory } from "@/hooks/useScrollMemory";
 import SocialFooter from "@/components/SocialFooter";
 import BottomNavigation from "@/components/BottomNavigation";
@@ -33,13 +34,14 @@ export default function Guide() {
     title: guide ? `${guide.title} - Vonguul` : "Guide not found - Vonguul",
     description: guide?.description ?? "This guide isn't here.",
   });
-  const [content, setContent] = useState<string | null>(null);
+  const [content, setContent] = useState<string | null>(() => pageData(`/guides/${slug}.md`));
   const [error, setError] = useState(false);
 
   useEffect(() => {
-    setContent(null);
+    const ready = pageData<string>(`/guides/${slug}.md`);
+    setContent(ready);
     setError(false);
-    if (!guide) return;
+    if (!guide || ready) return;
     fetch(`/guides/${slug}.md`)
       .then((r) => {
         if (!r.ok) throw new Error(String(r.status));

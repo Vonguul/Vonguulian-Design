@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import { ExternalLink, Smartphone } from "lucide-react";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { pageData } from "@/lib/pageData";
 import { useScrollMemory } from "@/hooks/useScrollMemory";
 import { Button } from "@/components/ui/button";
 import SocialFooter from "@/components/SocialFooter";
@@ -22,10 +23,11 @@ export default function GatesIndex() {
     description:
       "All 64 Human Design gates in plain words: what each one is about, its center and channels, when the Sun passes through it, and practice cards from The Alignment Zone.",
   });
-  const [data, setData] = useState<GateIndex | null>(null);
+  const [data, setData] = useState<GateIndex | null>(() => pageData("/data/gates/index.json"));
   const [error, setError] = useState(false);
 
   useEffect(() => {
+    if (pageData("/data/gates/index.json")) return;
     fetch("/data/gates/index.json")
       .then((r) => {
         if (!r.ok) throw new Error(String(r.status));
@@ -36,7 +38,8 @@ export default function GatesIndex() {
   }, []);
 
   const now = new Date();
-  const current = data?.transits.find((t) => toDate(t.start) <= now && now < toDate(t.end));
+  // Not in the HTML made at build time: it would name an old gate until the next build.
+  const current = import.meta.env.SSR ? undefined : data?.transits.find((t) => toDate(t.start) <= now && now < toDate(t.end));
   const currentGate = current && data?.gates.find((g) => g.n === current.gate);
   const until = current && toDate(current.end).toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
 
