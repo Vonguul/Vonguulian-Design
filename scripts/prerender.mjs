@@ -1,6 +1,6 @@
 /**
  * Runs after `vite build`. Gives every address in the sitemap (plus the few pages below) its own finished HTML file, with its
- * own title, description, link preview text and canonical address, and the page's text already in it. Before this, every
+ * own title, description, link preview text and picture, and canonical address, and the page's text already in it. Before this, every
  * address first loaded as the same empty page called "Vonguul - A Community of Progress", so Google and link previews
  * saw that title everywhere. In the browser, React still draws the page as before.
  *
@@ -60,6 +60,7 @@ function put(html, pattern, value) {
 }
 
 const titles = new Map();
+const noPicture = [];
 for (const page of pages) {
   const data = dataFor(page);
   const { html, meta } = renderPage(page, data);
@@ -75,6 +76,9 @@ for (const page of pages) {
   doc = put(doc, /<meta property="og:url" content="[^"]*" \/>/, `<meta property="og:url" content="${meta.url}" />`);
   doc = put(doc, /<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${attr(meta.ogTitle || meta.title)}" />`);
   doc = put(doc, /<meta\s+property="og:description"\s+content="[^"]*"\s*\/>/, `<meta property="og:description" content="${attr(meta.ogDescription || meta.description)}" />`);
+  const picture = `/og/${page.slice(1).replace(/\//g, "_") || "home"}.jpg`;
+  if (fs.existsSync(path.join(out, picture))) doc = put(doc, /<meta property="og:image" content="[^"]*" \/>/, `<meta property="og:image" content="https://vonguul.com${picture}" />`);
+  else noPicture.push(page); // it keeps the home page's picture from index.html
   const saved = Object.keys(data).length
     ? `\n    <script type="application/json" id="page-data">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`
     : "";
@@ -86,3 +90,4 @@ for (const page of pages) {
 }
 fs.rmSync(ssr, { recursive: true, force: true });
 console.log(`prerender: ${pages.length} pages finished`);
+if (noPicture.length) console.log(`No link picture yet (python scripts/link-pictures.py draws it): ${noPicture.join(", ")}`);
