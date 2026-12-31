@@ -9,12 +9,13 @@ import { Link } from "wouter";
 import { ArrowLeft, Clock, ArrowUp, Share2, Mail } from "lucide-react";
 import BottomNavigation from "@/components/BottomNavigation";
 import { getArticleBySlug, articles } from "@shared/articles";
+import { pageData } from "@/lib/pageData";
 
 export default function ArticleDetail() {
   useScrollMemory();
   const [match, params] = useRoute("/resources/:slug");
-  const [content, setContent] = useState<string>("");
-  const [loading, setLoading] = useState(true);
+  const [content, setContent] = useState<string>(() => pageData(`/articles/${params?.slug}.md`) ?? "");
+  const [loading, setLoading] = useState(!content);
   const [error, setError] = useState<string | null>(null);
   const [readingProgress, setReadingProgress] = useState(0);
   const [showBackToTop, setShowBackToTop] = useState(false);
@@ -37,6 +38,14 @@ export default function ArticleDetail() {
     if (!article) {
       setError("Article not found");
       setLoading(false);
+      return;
+    }
+
+    const ready = pageData<string>(`/articles/${article.slug}.md`);
+    if (ready) {
+      setContent(ready);
+      setLoading(false);
+      setError(null);
       return;
     }
 

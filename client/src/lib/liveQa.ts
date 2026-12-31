@@ -11,4 +11,6 @@ export const LIVE_QAS: LiveQa[] = [
 
 export const DISCORD_WEBSITE = "https://discord.gg/z5AJnTgkEt"; // tracked "website" invite
 
-export const nextQa = (now: number = Date.now()) => LIVE_QAS.find((qa) => now < qa.ends);
+// Left out of the HTML made at build time, which can be weeks old; the browser fills it in.
+export const nextQa = (now: number = Date.now()) =>
+  import.meta.env.SSR ? undefined : LIVE_QAS.find((qa) => now < qa.ends);

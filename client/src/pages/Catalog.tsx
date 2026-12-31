@@ -4,11 +4,13 @@ import { ExternalLink } from "lucide-react";
 import { Youtube, Instagram, Twitter, Mail } from "lucide-react";
 import { SiTiktok } from "react-icons/si";
 import { useScrollMemory } from "@/hooks/useScrollMemory";
+import { usePageMeta } from "@/hooks/usePageMeta";
 import BottomNavigation from "@/components/BottomNavigation";
 import NotifyMeForm from "@/components/NotifyMeForm";
 
 export default function Catalog() {
   useScrollMemory();
+  usePageMeta({ title: "Catalog - Vonguul", description: "Vonguul's products and services in one place." });
   
   const socialLinks = [
     { icon: Youtube, href: "https://www.youtube.com/@offbahrvonguul", label: "YouTube" },

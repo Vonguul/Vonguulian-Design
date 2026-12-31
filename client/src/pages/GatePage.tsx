@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useRoute } from "wouter";
 import { ExternalLink, Smartphone } from "lucide-react";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { pageData } from "@/lib/pageData";
 import { useScrollMemory } from "@/hooks/useScrollMemory";
 import { Button } from "@/components/ui/button";
 import SocialFooter from "@/components/SocialFooter";
@@ -74,7 +75,7 @@ export default function GatePage() {
   const [, params] = useRoute("/gates/:n");
   const n = Number(params?.n);
   const valid = Number.isInteger(n) && n >= 1 && n <= 64;
-  const [gate, setGate] = useState<Gate | null>(null);
+  const [gate, setGate] = useState<Gate | null>(() => pageData(`/data/gates/${n}.json`));
   const [error, setError] = useState(false);
 
   usePageMeta({
@@ -85,9 +86,10 @@ export default function GatePage() {
   });
 
   useEffect(() => {
-    setGate(null);
+    const ready = pageData<Gate>(`/data/gates/${n}.json`);
+    setGate(ready);
     setError(false);
-    if (!valid) return;
+    if (!valid || ready) return;
     fetch(`/data/gates/${n}.json`)
       .then((r) => {
         if (!r.ok) throw new Error(String(r.status));

@@ -1,10 +1,12 @@
 import BottomNavigation from "@/components/BottomNavigation";
 import { useScrollMemory } from "@/hooks/useScrollMemory";
+import { usePageMeta } from "@/hooks/usePageMeta";
 import { Card, CardContent } from "@/components/ui/card";
 import musicBanner from "@assets/YTChannel Vonguul Music Banner_1763952834791.png";
 
 export default function Music() {
   useScrollMemory();
+  usePageMeta({ title: "Vonguulian Media - Vonguul", description: "Music and other media made by Vonguul." });
 
   return (
     <div className="min-h-screen bg-white dark:bg-black text-black dark:text-white">

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import { ExternalLink, Smartphone } from "lucide-react";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { pageData } from "@/lib/pageData";
 import { useScrollMemory } from "@/hooks/useScrollMemory";
 import { Button } from "@/components/ui/button";
 import SocialFooter from "@/components/SocialFooter";
@@ -17,10 +18,13 @@ export default function ChannelsIndex() {
     description:
       "All 36 Human Design channels in plain words: the two gates in each one, what it means to have both or only one, and practice cards from The Alignment Zone.",
   });
-  const [channels, setChannels] = useState<ChannelItem[] | null>(null);
+  const [channels, setChannels] = useState<ChannelItem[] | null>(
+    () => pageData<{ channels: ChannelItem[] }>("/data/channels/index.json")?.channels ?? null,
+  );
   const [error, setError] = useState(false);
 
   useEffect(() => {
+    if (pageData("/data/channels/index.json")) return;
     fetch("/data/channels/index.json")
       .then((r) => {
         if (!r.ok) throw new Error(String(r.status));
