@@ -4,6 +4,7 @@ import { useScrollMemory } from "@/hooks/useScrollMemory";
 import SocialFooter from "@/components/SocialFooter";
 import BottomNavigation from "@/components/BottomNavigation";
 import FounderVideo from "@/components/FounderVideo";
+import AddToCalendar from "@/components/AddToCalendar";
 import { nextQa } from "@/lib/liveQa";
 import { Scale, Cpu, GraduationCap, Shield, HeartPulse } from "lucide-react";
 
@@ -93,6 +94,9 @@ export default function Welcome() {
                   <li data-testid="text-welcome-qa">
                     <strong className="text-white">Come to the next live Q&amp;A:</strong> {qa.when}, on our Discord. Ask
                     the founder a question, or just listen.
+                    <div className="mt-3">
+                      <AddToCalendar qa={qa} />
+                    </div>
                   </li>
                 )}
                 <li>

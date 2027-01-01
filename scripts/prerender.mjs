@@ -24,7 +24,7 @@ await build({
   logLevel: "warn",
   build: { ssr: "src/entry-server.tsx", outDir: ssr, copyPublicDir: false, emptyOutDir: true },
 });
-const { renderPage } = await import(pathToFileURL(path.join(ssr, "entry-server.js")).href);
+const { renderPage, calendarFiles } = await import(pathToFileURL(path.join(ssr, "entry-server.js")).href);
 
 const shellFile = path.join(out, "shell.html");
 if (!fs.existsSync(shellFile)) fs.copyFileSync(path.join(out, "index.html"), shellFile); // vite empties the folder on each build
@@ -87,6 +87,11 @@ for (const page of pages) {
   const file = page === "/" ? path.join(out, "index.html") : path.join(out, page, "index.html");
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, doc);
+}
+// A calendar file for each live Q&A in client/src/lib/liveQa.ts, for the "Add to calendar" button.
+for (const [file, text] of calendarFiles()) {
+  fs.mkdirSync(path.dirname(path.join(out, file)), { recursive: true });
+  fs.writeFileSync(path.join(out, file), text);
 }
 fs.rmSync(ssr, { recursive: true, force: true });
 console.log(`prerender: ${pages.length} pages finished`);
