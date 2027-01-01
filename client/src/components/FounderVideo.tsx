@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { Play } from "lucide-react";
+import { videoLabel, type VideoId } from "@/lib/videos";
 
 interface FounderVideoProps {
-  /** The YouTube video id */
-  id: string;
+  /** The YouTube video id. Add the video to lib/videos.ts first. */
+  id: VideoId;
   /** The cover picture's name in /public/media/founder, without .webp */
   cover: string;
   title: string;
@@ -19,6 +20,8 @@ export default function FounderVideo({ id, cover, title, wide }: FounderVideoPro
       className={`relative w-full ${wide ? "aspect-video" : "max-w-[270px] aspect-[9/16]"} rounded-lg overflow-hidden border border-primary/30 bg-black`}
       data-testid={`video-${cover}`}
     >
+      {/* Google can't see the player until someone presses play, so this tells it what the video is. */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: videoLabel(id, cover) }} />
       {playing ? (
         <iframe
           className="absolute inset-0 w-full h-full"
