@@ -1,13 +1,15 @@
 /**
  * Short reads at /ideas and /ideas/:slug. Each page's text is /public/ideas/<slug>.md. The first six are written
  * versions of the founder's videos and use only what the founder says there; `video` (its YouTube id) is added once that
- * video is public, with its cover in /public/media/founder/<slug>.webp. The later ones come from answers the founder gave to people's questions on Threads.
+ * video is public, with its details in lib/videos.ts and its cover in /public/media/founder/<slug>.webp. The later ones come from answers the founder gave to people's questions on Threads.
  */
+import type { VideoId } from "./videos";
+
 export interface Idea {
   slug: string;
   title: string;
   description: string;
-  video?: string;
+  video?: VideoId;
   /** The cover picture, when it isn't named after the slug */
   cover?: string;
 }
