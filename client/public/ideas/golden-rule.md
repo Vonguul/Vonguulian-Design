@@ -2,7 +2,7 @@ You know the golden rule: do unto others as you would have them do unto you. The
 
 ## Where it falls apart
 
-Someone came up with this question: what if the other person is a sadistic masochist? Then them inflicting harm on you is what they would want you to do to them. They'd be following the golden rule, and it's still not what you'd want done to you.
+Someone came up with this question: what if the other person enjoys being hurt? Then them hurting you is what they would want you to do to them. They'd be following the golden rule, and it's still not what you'd want done to you.
 
 ## The one rule
 
