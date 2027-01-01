@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import BottomNavigation from "@/components/BottomNavigation";
 import NewsletterSection from "@/components/NewsletterSection";
+import FounderVideo from "@/components/FounderVideo";
 
 export default function AboutUs() {
   useScrollMemory();
@@ -23,6 +24,13 @@ export default function AboutUs() {
       {/* Content */}
       <div className="py-24 px-4 bg-white dark:bg-black">
         <div className="max-w-4xl mx-auto space-y-12">
+          {/* The founder explains */}
+          <section data-testid="section-what-is-vonguul">
+            <h2 className="font-serif text-3xl font-bold mb-3 text-primary">What is Vonguul?</h2>
+            <p className="text-lg leading-relaxed text-muted-foreground mb-6">The founder explains in under five minutes.</p>
+            <FounderVideo id="lbzkuSy0_RU" cover="what-is-vonguul" title="What is Vonguul? The founder explains" wide />
+          </section>
+
           {/* Origin Story */}
           <section data-testid="section-origin">
             <h2 className="font-serif text-3xl font-bold mb-6 text-primary">The Vonguulian Organized Nation – Origin Story</h2>
