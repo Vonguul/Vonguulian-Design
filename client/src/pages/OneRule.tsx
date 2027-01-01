@@ -125,6 +125,28 @@ export default function OneRule() {
           </div>
         </section>
 
+        <section className="mb-16" aria-labelledby="night-title">
+          <h2 id="night-title" className={heading}>Host a card night</h2>
+          <div className="border border-primary/30 rounded-lg p-6 grid sm:grid-cols-[11rem_1fr] gap-8 items-center" data-testid="download-card-night">
+            <img src="/media/one-rule/card-night.webp" alt="The one-page card night guide" width={720} height={932} loading="lazy" className="w-44 h-auto mx-auto rounded" />
+            <div>
+              <p className="text-white/80 leading-relaxed mb-4">
+                30 minutes, a few people you like, and the cards. This one-page guide has an invitation to copy, four
+                promises to read out loud, and what to do if it goes quiet.
+              </p>
+              <p className="text-white/80 leading-relaxed mb-6">
+                It&rsquo;s your evening, not a Vonguul event. Hosting or coming doesn&rsquo;t make anyone a member.
+              </p>
+              <Button asChild size="lg" className="rounded-full whitespace-normal">
+                <a href="/downloads/One-Rule-Card-Night-Guide.pdf" download>
+                  <Download className="w-5 h-5 mr-2" aria-hidden="true" />
+                  Download the guide
+                </a>
+              </Button>
+            </div>
+          </div>
+        </section>
+
         <section aria-labelledby="next-title">
           <h2 id="next-title" className={heading}>Want to keep talking?</h2>
           <p className={body}>
