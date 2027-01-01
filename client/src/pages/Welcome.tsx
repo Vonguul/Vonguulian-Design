@@ -3,6 +3,8 @@ import { usePageMeta } from "@/hooks/usePageMeta";
 import { useScrollMemory } from "@/hooks/useScrollMemory";
 import SocialFooter from "@/components/SocialFooter";
 import BottomNavigation from "@/components/BottomNavigation";
+import FounderVideo from "@/components/FounderVideo";
+import { nextQa } from "@/lib/liveQa";
 import { Scale, Cpu, GraduationCap, Shield, HeartPulse } from "lucide-react";
 
 /**
@@ -22,6 +24,7 @@ const pillars = [
 const block = "bg-white/5 border border-primary/30 rounded-lg p-6 md:p-8 text-left";
 const heading = "font-serif text-2xl md:text-3xl font-bold text-[#ffc534] mb-3";
 const body = "text-lg text-white/80 leading-relaxed";
+const DISCORD_WELCOME = "https://discord.gg/JdnF8gwpYy"; // tracked "welcome page" invite
 const link = "text-primary underline underline-offset-4 hover:opacity-80";
 
 export default function Welcome() {
@@ -30,6 +33,8 @@ export default function Welcome() {
     title: "Welcome to Vonguul",
     description: "Your Vonguul newsletter subscription is confirmed. Here is what Vonguul is about and what to expect.",
   });
+
+  const qa = nextQa();
 
   return (
     <div className="min-h-screen bg-black text-white">
@@ -64,12 +69,42 @@ export default function Welcome() {
               </Link>
             </div>
 
-            <div className={block}>
-              <h2 className={heading}>Our one rule</h2>
-              <p className={body}>
-                Do not impose yourself onto others without their consent. We don't care about your religion, your
-                politics or your affiliations. We care about your mindset.
+            <div className={`${block} flex flex-col md:flex-row items-center gap-8`}>
+              <div>
+                <h2 className={heading}>Our one rule</h2>
+                <p className={body}>
+                  Do not impose yourself onto others without their consent. We don't care about your religion, your
+                  politics or your affiliations. We care about your mindset.
+                </p>
+              </div>
+              <div className="w-full max-w-[220px] shrink-0">
+                <FounderVideo id="Hzv1bTMUGRg" cover="one-rule" title="Vonguul's one rule, from the founder" />
+                <p className="text-sm text-white/70 mt-3 text-center">Hear it from the founder in 24 seconds.</p>
+              </div>
+            </div>
+
+            <div className={block} data-testid="block-take-part">
+              <h2 className={heading}>You can take part today</h2>
+              <p className={`${body} mb-5`}>
+                You don't have to join. None of this makes you a member of Vonguul, and nobody will test you for it.
               </p>
+              <ul className={`${body} space-y-3`}>
+                {qa && (
+                  <li data-testid="text-welcome-qa">
+                    <strong className="text-white">Come to the next live Q&amp;A:</strong> {qa.when}, on our Discord. Ask
+                    the founder a question, or just listen.
+                  </li>
+                )}
+                <li>
+                  <a href={DISCORD_WELCOME} target="_blank" rel="noopener noreferrer" className={link} data-testid="link-welcome-discord">Open the Discord</a>: read along or join a conversation
+                </li>
+                <li>
+                  <Link href="/ideas" className={link} data-testid="link-welcome-ideas">Read the ideas</Link>: short reads in the founder's words
+                </li>
+                <li>
+                  <Link href="/take-part" className={link} data-testid="link-welcome-take-part">See every way to take part</Link>
+                </li>
+              </ul>
             </div>
 
             <div className={block}>
@@ -89,9 +124,9 @@ export default function Welcome() {
             </div>
 
             <div className={block}>
-              <h2 className={heading}>Everyone is tested</h2>
+              <h2 className={heading}>Membership is separate</h2>
               <p className={body}>
-                You can't join simply by wanting to. Everyone is tested, even the founders, and future generations will
+                You can't become a member simply by wanting to. Everyone is tested, even the founders, and future generations will
                 be tested through a coming of age ceremony. Testing isn't open to the public yet, and the newsletter is
                 where you'll hear about it first.
               </p>
@@ -117,9 +152,6 @@ export default function Welcome() {
                 </li>
                 <li>
                   <Link href="/app" className={link} data-testid="link-welcome-app">The Alignment Zone</Link>: our app, on Google Play
-                </li>
-                <li>
-                  <a href="https://discord.gg/JdnF8gwpYy" target="_blank" rel="noopener noreferrer" className={link} data-testid="link-welcome-discord">The Vonguul Discord</a>: join the conversation
                 </li>
                 <li>
                   <Link href="/support" className={link} data-testid="link-welcome-support">Support Vonguul</Link>
