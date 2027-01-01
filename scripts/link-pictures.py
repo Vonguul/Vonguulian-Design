@@ -31,6 +31,7 @@ SPECIAL = {
     "/join": ("ONE RULE", RULE, ""),
     "/app": ("THE ALIGNMENT ZONE", "See your Human Design chart, then practice it", "Free on Android, early access on iPhone"),
     "/iphone": ("THE ALIGNMENT ZONE", "On iPhone and iPad: early access", "Free, and open to anyone"),
+    "/one-rule": ("FREE TO PRINT", "One Rule conversation cards", "24 questions, and a short booklet"),
     "/take-part": ("OPEN TO ANYONE", "Take part without joining", "Talk, listen, and come to the live Q&A"),
 }
 PHONE = {"/app": "az-technograph.webp", "/iphone": "az-id-card.webp"}

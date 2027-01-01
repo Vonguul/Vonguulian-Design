@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { AudioLines, BookOpen, Mail, MessageCircle, Smartphone } from "lucide-react";
+import { AudioLines, BookOpen, Mail, MessageCircle, MessagesSquare, Smartphone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useScrollMemory } from "@/hooks/useScrollMemory";
@@ -16,6 +16,7 @@ const ways = [
   { icon: MessageCircle, title: "Talk with us on Discord", text: "Read along, join a conversation, or answer the weekly question.", href: DISCORD_WEBSITE, label: "Open the Discord", external: true },
   { icon: AudioLines, title: "Come to a live Q&A", text: "The founder answers questions live on the first Tuesday of every month. Ask one, or just listen.", href: DISCORD_WEBSITE, label: "Find it on Discord", external: true },
   { icon: BookOpen, title: "Read the ideas", text: "Short reads in the founder's words, starting with the golden rule and where it falls apart.", href: "/ideas", label: "Read the ideas" },
+  { icon: MessagesSquare, title: "Talk about it at home", text: "Free conversation cards about the one rule, and a booklet, for family or friends.", href: "/one-rule", label: "Get the cards and booklet" },
   { icon: Mail, title: "Get the newsletter", text: "Updates by email, and a free guide when you confirm.", href: "/join", label: "Subscribe" },
   { icon: Smartphone, title: "Use The Alignment Zone", text: "Our app, on Google Play, for anyone curious about Human Design as a tool for reflection.", href: "/app", label: "See the app" },
 ];
