@@ -31,6 +31,7 @@ import Transmissions from "@/pages/Transmissions";
 import Guide from "@/pages/Guide";
 import IdeaPage, { IdeasIndex } from "@/pages/Ideas";
 import TakePart from "@/pages/TakePart";
+import OneRule from "@/pages/OneRule";
 import LiveQaBanner from "@/components/LiveQaBanner";
 import NotFound from "@/pages/not-found";
 
@@ -69,6 +70,7 @@ function Router() {
       <Route path="/guides/:slug" component={Guide} />
       {/* What anyone can do without becoming a member. */}
       <Route path="/take-part" component={TakePart} />
+      <Route path="/one-rule" component={OneRule} />
       <Route path="/ideas" component={IdeasIndex} />
       <Route path="/ideas/:slug" component={IdeaPage} />
       <Route component={NotFound} />

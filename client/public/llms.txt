@@ -40,6 +40,7 @@ Human Design cheatsheets, sold on Gumroad (/basic-cheatsheets):
 - /basic-cheatsheets - Human Design cheatsheets
 - /support - Ways to support Vonguul
 - /take-part - What anyone can do without becoming a member
+- /one-rule - Free conversation cards and a booklet about the one rule, for anyone
 - /ideas - Short reads in the founder's words (golden rule, saying no without guilt, real consent, family holidays, culture, mindset, leadership, the name)
 
 ## Contact
