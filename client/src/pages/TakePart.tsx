@@ -6,6 +6,7 @@ import { useScrollMemory } from "@/hooks/useScrollMemory";
 import SocialFooter from "@/components/SocialFooter";
 import BottomNavigation from "@/components/BottomNavigation";
 import { DISCORD_WEBSITE, nextQa } from "@/lib/liveQa";
+import AddToCalendar from "@/components/AddToCalendar";
 
 const heading = "font-serif text-3xl font-bold text-[#ffc534] mb-4";
 const body = "text-lg text-white/80 leading-relaxed";
@@ -42,9 +43,12 @@ export default function TakePart() {
               It's a voice call in the Town Hall room on our Discord. Bring a question, or just listen. If you'd rather not
               speak, type your question in the chat.
             </p>
-            <Button asChild size="lg" className="rounded-full">
-              <a href={DISCORD_WEBSITE} target="_blank" rel="noopener noreferrer" data-testid="button-qa-discord">Open the Discord</a>
-            </Button>
+            <div className="flex flex-wrap gap-3">
+              <Button asChild size="lg" className="rounded-full">
+                <a href={DISCORD_WEBSITE} target="_blank" rel="noopener noreferrer" data-testid="button-qa-discord">Open the Discord</a>
+              </Button>
+              <AddToCalendar qa={qa} />
+            </div>
           </section>
         )}
 
