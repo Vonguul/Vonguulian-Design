@@ -4,5 +4,11 @@
   "seconds": 213,
   "voice": "Brian (ElevenLabs)",
   "created": "2026-12-10"
+ },
+ "open-channel-you-dont-have-to-join-to-take-part": {
+  "file": "/audio/transmissions/open-channel-you-dont-have-to-join-to-take-part.mp3",
+  "seconds": 229,
+  "voice": "Brian (ElevenLabs)",
+  "created": "2027-01-02"
  }
 }
